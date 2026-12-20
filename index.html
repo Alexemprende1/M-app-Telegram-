@@ -12225,10 +12225,6 @@ alert(
 
 }
 
-console.log("ANTES DEL TIMER");
-
-startLocalMiningTimer(30 * 60);
-
     } catch (e) {
 
         console.error("Error iniciando minería:", e);
@@ -12447,8 +12443,24 @@ btnMiningBooster.addEventListener(
 
     }
 );
-  
-function startLocalMiningTimer(secondsLeft) {
+function startLocalMiningTimer(secondsLeft, finalReward) {
+
+const TOTAL_DURATION = 30 * 60;
+
+const sessionReward = Number(finalReward);
+
+// Validar recompensa recibida desde PostgreSQL
+if (
+    !Number.isFinite(sessionReward) ||
+    sessionReward < 0
+) {
+    console.error(
+        "Recompensa inválida recibida del servidor:",
+        finalReward
+    );
+
+    return;
+}
 
 AppState.mining.active = true;
 
@@ -12456,77 +12468,110 @@ const miningLiveProfit =
     document.getElementById("mining-live-profit");
 
 miningGraphicBox.classList.add("mining-active");
+
 btnMiningAction.disabled = true;
-miningStatusText.innerText = "⛏️ Extrayendo bloques en la nube...";
 
-let remain = Math.max(0, parseInt(secondsLeft));
+btnMiningAction.innerText = "INICIAR MINERÍA";
 
-const TOTAL_REWARD =
-    0.0009036;
+miningStatusText.innerText =
+    "⛏️ Extrayendo bloques en la nube...";
 
+let remain = Math.min(
+    TOTAL_DURATION,
+    Math.max(0, parseInt(secondsLeft, 10) || 0)
+);
+
+// Calcular ganancia usando la recompensa REAL
+// de la sesión recuperada desde PostgreSQL.
 const profitPerSecond =
-    TOTAL_REWARD / (30 * 60);
+    sessionReward / TOTAL_DURATION;
+
+// Calcular progreso acumulado al restaurar la sesión
+const elapsed =
+    TOTAL_DURATION - remain;
+
+const initialEarned =
+    Math.min(
+        sessionReward,
+        elapsed * profitPerSecond
+    );
 
 updateTimerDisplay(remain);
 
-const earned =
-    (1800 - remain) *
-    profitPerSecond;
-
 if (miningLiveProfit) {
 
     miningLiveProfit.innerText =
-        earned.toFixed(8) +
-        " TRX";
+        initialEarned.toFixed(8) + " TRX";
 
 }
 
+// Evitar temporizadores duplicados
 if (AppState.mining.intervalId) {
-    clearInterval(AppState.mining.intervalId);
+
+    clearInterval(
+        AppState.mining.intervalId
+    );
+
     AppState.mining.intervalId = null;
-}
-
-AppState.mining.intervalId = setInterval(async () => {
-
-    remain--;
-
-    if (remain < 0) {
-        remain = 0;
-    }
-
-    updateTimerDisplay(remain);
-
-    const earned =
-    (1800 - remain) *
-    profitPerSecond;
-
-if (miningLiveProfit) {
-
-    miningLiveProfit.innerText =
-        earned.toFixed(8) +
-        " TRX";
 
 }
 
-    if (remain === 0) {
+AppState.mining.intervalId =
+    setInterval(() => {
 
-clearInterval(AppState.mining.intervalId);
-AppState.mining.intervalId = null;
+        remain = Math.max(0, remain - 1);
 
-AppState.mining.active = false;
+        updateTimerDisplay(remain);
 
-miningStatusText.innerText =
-    "🎁 Recompensa lista para reclamar";
+        const elapsedSeconds =
+            TOTAL_DURATION - remain;
 
-miningGraphicBox.classList.remove("mining-active");
+        const earned =
+            Math.min(
+                sessionReward,
+                elapsedSeconds * profitPerSecond
+            );
 
-btnMiningAction.disabled = false;
+        if (miningLiveProfit) {
 
-btnMiningAction.innerText = "RECLAMAR";
+            miningLiveProfit.innerText =
+                earned.toFixed(8) + " TRX";
 
-}
+        }
 
-}, 1000);
+        // Finalizar temporizador
+        if (remain === 0) {
+
+            clearInterval(
+                AppState.mining.intervalId
+            );
+
+            AppState.mining.intervalId = null;
+
+            AppState.mining.active = false;
+
+            miningStatusText.innerText =
+                "🎁 Recompensa lista para reclamar";
+
+            miningGraphicBox.classList.remove(
+                "mining-active"
+            );
+
+            // Mostrar la recompensa exacta
+            if (miningLiveProfit) {
+
+                miningLiveProfit.innerText =
+                    sessionReward.toFixed(8) + " TRX";
+
+            }
+
+            btnMiningAction.disabled = false;
+
+            btnMiningAction.innerText = "RECLAMAR";
+
+        }
+
+    }, 1000);
 
 }
 
@@ -12798,81 +12843,155 @@ async function restoreMiningSession() {
 try {
 
     const miningLiveProfit =
-    document.getElementById("mining-live-profit");
+        document.getElementById("mining-live-profit");
 
-const miningTimer =
-    document.getElementById("mining-timer");
+    const miningTimer =
+        document.getElementById("mining-timer");
 
-const miningStatusText =
-    document.getElementById("mining-status-text");
+    const miningStatusText =
+        document.getElementById("mining-status-text");
 
-const miningGraphicBox =
-    document.getElementById("mining-graphic-box");
+    const miningGraphicBox =
+        document.getElementById("mining-graphic-box");
 
-const btnMiningAction =
-    document.getElementById("btn-mining-action");
+    const btnMiningAction =
+        document.getElementById("btn-mining-action");
+
+
+    // 1. Verificar usuario autenticado
 
     if (!AppState.user?.telegram_id) {
         return;
     }
 
+
+    // 2. Consultar sesión mediante user-actions
+
     const { data, error } =
-    await supabaseClient.functions.invoke(
-        "user-actions",
-        {
-            body: {
-                initData: getTelegramInitData(),
-                action: "get_active_mining_session",
-                params: {}
+        await supabaseClient.functions.invoke(
+            "user-actions",
+            {
+                body: {
+                    initData: getTelegramInitData(),
+                    action: "get_active_mining_session",
+                    params: {}
+                }
             }
+        );
+
+
+    // 3. Comprobar respuesta del servidor
+
+    if (error) {
+
+        console.error(
+            "Error consultando sesión de minería:",
+            error
+        );
+
+        return;
+    }
+
+    if (!data || data.success !== true) {
+        return;
+    }
+
+
+    // 4. Recuperar tiempo y recompensa real
+
+    const remaining = Math.max(
+        0,
+        parseInt(data.remaining_seconds ?? 0, 10) || 0
+    );
+
+    const finalReward = Number(data.final_reward);
+
+
+    // 5. Validar recompensa recibida
+
+    if (
+        !Number.isFinite(finalReward) ||
+        finalReward < 0
+    ) {
+
+        console.error(
+            "Recompensa inválida recibida desde PostgreSQL:",
+            data.final_reward
+        );
+
+        return;
+    }
+
+
+    console.log(
+        "SESIÓN DE MINERÍA RESTAURADA:",
+        {
+            remaining,
+            finalReward,
+            booster: data.booster_x2
         }
     );
 
-if (
-    error ||
-    !data?.success
-) {
-    return;
-}
 
-const remaining =
-    parseInt(
-        data.remaining_seconds || 0
-    );
-
-const reward =
-    parseFloat(
-        data.reward || 0
-    );
+    // 6. Si todavía está minando,
+    // iniciar con el tiempo y recompensa del servidor
 
     if (remaining > 0) {
 
-        startLocalMiningTimer(remaining);
+        startLocalMiningTimer(
+            remaining,
+            finalReward
+        );
 
-    } else {
+        return;
+    }
 
-        AppState.mining.active = false;
 
-        if (miningLiveProfit) {
+    // 7. Si terminó, dejar lista la recompensa
 
-miningLiveProfit.innerText =
-    reward.toFixed(8) +
-    " TRX";
+    if (AppState.mining.intervalId) {
 
-}
+        clearInterval(
+            AppState.mining.intervalId
+        );
 
+        AppState.mining.intervalId = null;
+    }
+
+    AppState.mining.active = false;
+
+
+    if (miningLiveProfit) {
+
+        miningLiveProfit.innerText =
+            finalReward.toFixed(8) + " TRX";
+    }
+
+
+    if (miningTimer) {
         miningTimer.innerText = "00:00:00";
+    }
+
+
+    if (miningStatusText) {
 
         miningStatusText.innerText =
             "🎁 Recompensa lista para reclamar";
+    }
 
-        miningGraphicBox.classList.remove("mining-active");
+
+    miningGraphicBox?.classList.remove(
+        "mining-active"
+    );
+
+
+    if (btnMiningAction) {
 
         btnMiningAction.disabled = false;
 
         btnMiningAction.innerText = "RECLAMAR";
-
     }
+
 
 } catch (err) {
 
@@ -12880,6 +12999,7 @@ miningLiveProfit.innerText =
         "Error restaurando sesión de minería:",
         err
     );
+
 }
 
 }

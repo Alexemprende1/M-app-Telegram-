@@ -4913,13 +4913,6 @@ activeTab: "tab-profile",
     url: "https://youtube.com/@inforcrypto?sub_confirmation=1",
     completed: false
 },
-{
-    id: "tiktok_follow",
-    title: "Seguir nuestra cuenta de TikTok",
-    reward: 0.00075,
-    url: "https://www.tiktok.com/@minertrxbot_2026?_r=1&_t=ZS-988vNLT06Mu",
-    completed: false
-}
 ],
             mining: { active: false, endsAt: null, intervalId: null },
             minesGame: { active: false, board: [], difficulty: "easy", bet: 0, revealedCount: 0, safeCells: 0 },
@@ -6305,8 +6298,134 @@ const notificationSound = new Audio(
 );
 
 notificationSound.preload = "auto";
+/* =====================================================
+   PREFERENCIA PERSISTENTE DEL SONIDO DE NOTIFICACIONES
+   Se guarda por usuario de Telegram en este dispositivo.
+   ===================================================== */
 
-let notificationSoundUnlocked = false;
+   const notificationSoundPreferenceKey =
+    `crypto_mine_notification_sound_${tg?.initDataUnsafe?.user?.id || "guest"}`;
+
+function getSavedNotificationSoundPreference() {
+    try {
+        return (
+            window.localStorage.getItem(
+                notificationSoundPreferenceKey
+            ) === "true"
+        );
+    } catch (error) {
+        console.warn(
+            "No fue posible leer la preferencia de sonido:",
+            error
+        );
+        return false;
+    }
+}
+
+function saveNotificationSoundPreference(enabled) {
+    try {
+        window.localStorage.setItem(
+            notificationSoundPreferenceKey,
+            enabled ? "true" : "false"
+        );
+    } catch (error) {
+        console.warn(
+            "No fue posible guardar la preferencia de sonido:",
+            error
+        );
+    }
+}
+
+let notificationSoundUnlocked =
+    getSavedNotificationSoundPreference();
+
+/*
+ * Al volver a abrir la Mini App, el navegador puede exigir
+ * una interacción nueva antes de permitir reproducir audio.
+ * El primer toque/tecla habilita el audio de forma silenciosa.
+ */
+function unlockPersistedNotificationSound() {
+    if (!notificationSoundUnlocked) {
+        document.removeEventListener(
+            "pointerdown",
+            unlockPersistedNotificationSound
+        );
+        document.removeEventListener(
+            "keydown",
+            unlockPersistedNotificationSound
+        );
+        return;
+    }
+
+    const originalVolume = notificationSound.volume;
+
+    try {
+        notificationSound.volume = 0;
+        notificationSound.currentTime = 0;
+
+        const playPromise = notificationSound.play();
+
+        const finishUnlock = () => {
+            notificationSound.pause();
+            notificationSound.currentTime = 0;
+            notificationSound.volume = originalVolume;
+
+            document.removeEventListener(
+                "pointerdown",
+                unlockPersistedNotificationSound
+            );
+            document.removeEventListener(
+                "keydown",
+                unlockPersistedNotificationSound
+            );
+
+            console.log(
+                "🔊 Preferencia de sonido restaurada y audio habilitado."
+            );
+        };
+
+        if (
+            playPromise &&
+            typeof playPromise.then === "function"
+        ) {
+            playPromise
+                .then(finishUnlock)
+                .catch((error) => {
+                    notificationSound.volume = originalVolume;
+
+                    console.warn(
+                        "El navegador todavía no permitió restaurar el audio. " +
+                        "Se volverá a intentar con la siguiente interacción.",
+                        error
+                    );
+                });
+        } else {
+            finishUnlock();
+        }
+
+    } catch (error) {
+        notificationSound.volume = originalVolume;
+
+        console.warn(
+            "No fue posible restaurar el audio todavía:",
+            error
+        );
+    }
+}
+
+if (notificationSoundUnlocked) {
+    document.addEventListener(
+        "pointerdown",
+        unlockPersistedNotificationSound,
+        { passive: true }
+    );
+
+    document.addEventListener(
+        "keydown",
+        unlockPersistedNotificationSound
+    );
+}
+
 
 /* =====================================================
    ACTUALIZAR BOTÓN DE SONIDO
@@ -6378,27 +6497,23 @@ async function enableNotificationSound() {
         notificationSound.currentTime = 0;
 
         /*
-         * MUY IMPORTANTE:
          * play() se ejecuta directamente como consecuencia
-         * del click del botón de Perfil.
+         * del click del usuario en el botón de Perfil.
          */
 
         await notificationSound.play();
-
-        /*
-         * El sonido que acaba de reproducirse funciona
-         * como confirmación de que el audio quedó permitido.
-         */
 
         notificationSound.pause();
         notificationSound.currentTime = 0;
 
         notificationSoundUnlocked = true;
 
+        saveNotificationSoundPreference(true);
+
         updateNotificationSoundButton();
 
         console.log(
-            "🔊 Sonido de notificaciones activado correctamente."
+            "🔊 Sonido de notificaciones activado y preferencia guardada."
         );
 
         return true;
@@ -6406,6 +6521,8 @@ async function enableNotificationSound() {
     } catch (error) {
 
         notificationSoundUnlocked = false;
+
+        saveNotificationSoundPreference(false);
 
         updateNotificationSoundButton();
 
@@ -6429,13 +6546,25 @@ function disableNotificationSound() {
 
     notificationSoundUnlocked = false;
 
+    saveNotificationSoundPreference(false);
+
+    document.removeEventListener(
+        "pointerdown",
+        unlockPersistedNotificationSound
+    );
+
+    document.removeEventListener(
+        "keydown",
+        unlockPersistedNotificationSound
+    );
+
     notificationSound.pause();
     notificationSound.currentTime = 0;
 
     updateNotificationSoundButton();
 
     console.log(
-        "🔇 Sonido de notificaciones desactivado."
+        "🔇 Sonido de notificaciones desactivado y preferencia guardada."
     );
 
 }

@@ -7539,7 +7539,8 @@ async function enableNotificationSound() {
 
     try {
 
-        notificationSound.volume = 1;
+        notificationSound.volume =
+        audioSettings.notificationVolume;
         notificationSound.currentTime = 0;
 
         /*
@@ -7686,7 +7687,8 @@ function playNotificationSound() {
     try {
 
         notificationSound.currentTime = 0;
-        notificationSound.volume = 1;
+        notificationSound.volume =
+    audioSettings.notificationVolume;
 
         const playPromise =
             notificationSound.play();
@@ -7980,12 +7982,91 @@ if (!response.ok || data?.success === false) {
         }
 
         // ======================================================
-// AUDIO MANAGER V2
+// PREFERENCIAS DE AUDIO POR USUARIO
+// ======================================================
+
+const AUDIO_SETTINGS_KEY =
+    `crypto_mine_audio_settings_${tg?.initDataUnsafe?.user?.id || "guest"}`;
+
+function normalizeVolume(value, fallback) {
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) {
+        return fallback;
+    }
+
+    return Math.min(1, Math.max(0, number));
+}
+
+function loadAudioSettings() {
+
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem(AUDIO_SETTINGS_KEY) || "{}"
+        );
+
+        return {
+            gameVolume: normalizeVolume(
+                saved.gameVolume ?? 0.75,
+                0.75
+            ),
+
+            notificationVolume: normalizeVolume(
+                saved.notificationVolume ?? 1,
+                1
+            )
+        };
+
+    } catch (error) {
+
+        console.warn(
+            "No fue posible cargar los ajustes de sonido:",
+            error
+        );
+
+        return {
+            gameVolume: 0.75,
+            notificationVolume: 1
+        };
+
+    }
+}
+
+let audioSettings = loadAudioSettings();
+
+function saveAudioSettings() {
+
+    try {
+
+        localStorage.setItem(
+            AUDIO_SETTINGS_KEY,
+            JSON.stringify(audioSettings)
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "No fue posible guardar los ajustes de sonido:",
+            error
+        );
+
+    }
+}
+
+       // ======================================================
+// AUDIO MANAGER V3
+// VOLUMEN GENERAL CONTROLADO DESDE CONFIGURACIÓN
 // ======================================================
 
 const AudioManager = {
 
 unlocked: false,
+
+gameVolume: audioSettings.gameVolume,
+
+activeSounds: new Set(),
 
 unlock() {
 
@@ -7993,25 +8074,117 @@ unlock() {
 
 },
 
+// Aplicar volumen a los audios originales
+applyGameVolume() {
+
+    document.querySelectorAll("audio").forEach(audio => {
+
+        if (audio.dataset.baseVolume === undefined) {
+
+            audio.dataset.baseVolume =
+                String(audio.volume);
+
+        }
+
+        const baseVolume =
+            normalizeVolume(
+                audio.dataset.baseVolume,
+                1
+            );
+
+        audio.volume =
+            baseVolume * this.gameVolume;
+
+    });
+
+    // También actualizar sonidos reproducidos
+    // mediante copias de AudioManager.play()
+
+    this.activeSounds.forEach(audio => {
+
+        audio.volume =
+            audio._gameBaseVolume * this.gameVolume;
+
+    });
+
+},
+
+// Cambiar volumen general
+setGameVolume(value) {
+
+    this.gameVolume =
+        normalizeVolume(value, 0.75);
+
+    this.applyGameVolume();
+
+},
+
+// Reproducir un sonido
 play(id) {
 
-    const original = document.getElementById(id);
+    const original =
+        document.getElementById(id);
 
     if (!original) return;
 
     try {
 
-        const audio = new Audio(original.src);
+        const audioSource =
+            original.currentSrc ||
+            original.src ||
+            original.querySelector("source")?.src;
 
-        audio.volume = original.volume;
+        if (!audioSource) return;
+
+        const baseVolume =
+            original.dataset.baseVolume !== undefined
+                ? normalizeVolume(
+                    original.dataset.baseVolume,
+                    1
+                )
+                : normalizeVolume(
+                    original.volume,
+                    1
+                );
+
+        const audio = new Audio(audioSource);
+
+        audio._gameBaseVolume = baseVolume;
+
+        audio._sourceId = id;
+
+        audio.volume =
+            baseVolume * this.gameVolume;
 
         audio.currentTime = 0;
+
+        this.activeSounds.add(audio);
+
+        const cleanup = () => {
+
+            this.activeSounds.delete(audio);
+
+        };
+
+        audio.addEventListener(
+            "ended",
+            cleanup,
+            { once: true }
+        );
+
+        audio.addEventListener(
+            "error",
+            cleanup,
+            { once: true }
+        );
 
         const promise = audio.play();
 
         if (promise) {
 
             promise.catch(err => {
+
+                cleanup();
 
                 console.warn(
                     "Audio bloqueado:",
@@ -8023,52 +8196,47 @@ play(id) {
 
         }
 
-    } catch(err) {
+    } catch (err) {
 
-        console.warn(err);
+        console.warn(
+            "Error reproduciendo audio:",
+            id,
+            err
+        );
 
     }
 
 },
 
+// Detener un sonido
 stop(id) {
 
-    const audio = document.getElementById(id);
+    const original =
+        document.getElementById(id);
 
-    if (!audio) return;
+    if (original) {
 
-    audio.pause();
-    audio.currentTime = 0;
+        original.pause();
+        original.currentTime = 0;
+
+    }
+
+    this.activeSounds.forEach(audio => {
+
+        if (audio._sourceId === id) {
+
+            audio.pause();
+            audio.currentTime = 0;
+
+            this.activeSounds.delete(audio);
+
+        }
+
+    });
 
 }
 
 };
-
-// Primera interacción del usuario
-document.addEventListener(
-"pointerdown",
-() => AudioManager.unlock(),
-{ once: true }
-);
-
-// Cuando vuelve desde un anuncio
-document.addEventListener(
-"visibilitychange",
-() => {
-
-    if (!document.hidden) {
-
-        AudioManager.unlock();
-
-    }
-
-}
-);
-
-window.addEventListener(
-"focus",
-() => AudioManager.unlock()
-);
 
     // ======================================================
 // SISTEMA UNIFICADO DE ANUNCIOS RECOMPENSADOS
@@ -14153,6 +14321,131 @@ document.addEventListener(
 
     }
 );
+
+// =====================================================
+// CONTROL DE VOLUMEN EN CONFIGURACIÓN
+// =====================================================
+
+const gameVolumeSlider =
+    document.getElementById("game-volume-slider");
+
+const gameVolumeValue =
+    document.getElementById("game-volume-value");
+
+const notificationVolumeSlider =
+    document.getElementById("notification-volume-slider");
+
+const notificationVolumeValue =
+    document.getElementById("notification-volume-value");
+
+
+// Mostrar los valores guardados
+
+function updateAudioSettingsUI() {
+
+    if (gameVolumeSlider) {
+
+        gameVolumeSlider.value =
+            Math.round(audioSettings.gameVolume * 100);
+
+    }
+
+    if (gameVolumeValue) {
+
+        gameVolumeValue.textContent =
+            Math.round(audioSettings.gameVolume * 100) + "%";
+
+    }
+
+    if (notificationVolumeSlider) {
+
+        notificationVolumeSlider.value =
+            Math.round(audioSettings.notificationVolume * 100);
+
+    }
+
+    if (notificationVolumeValue) {
+
+        notificationVolumeValue.textContent =
+            Math.round(audioSettings.notificationVolume * 100) + "%";
+
+    }
+
+}
+
+
+// Volumen general de juegos
+
+gameVolumeSlider?.addEventListener(
+    "input",
+    () => {
+
+        audioSettings.gameVolume =
+            Number(gameVolumeSlider.value) / 100;
+
+        AudioManager.setGameVolume(
+            audioSettings.gameVolume
+        );
+
+        if (gameVolumeValue) {
+
+            gameVolumeValue.textContent =
+                gameVolumeSlider.value + "%";
+
+        }
+
+        saveAudioSettings();
+
+    }
+);
+
+
+// Volumen independiente de notificaciones
+
+notificationVolumeSlider?.addEventListener(
+    "input",
+    () => {
+
+        audioSettings.notificationVolume =
+            Number(notificationVolumeSlider.value) / 100;
+
+        notificationSound.volume =
+            audioSettings.notificationVolume;
+
+        if (notificationVolumeValue) {
+
+            notificationVolumeValue.textContent =
+                notificationVolumeSlider.value + "%";
+
+        }
+
+        saveAudioSettings();
+
+    }
+);
+
+
+// Inicializar preferencias
+
+updateAudioSettingsUI();
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => AudioManager.setGameVolume(
+            audioSettings.gameVolume
+        ),
+        { once: true }
+    );
+
+} else {
+
+    AudioManager.setGameVolume(
+        audioSettings.gameVolume
+    );
+
+}
     </script>
 
 <audio

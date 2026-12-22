@@ -3420,6 +3420,332 @@ cursor:pointer;
 
 }
 
+/* =====================================================
+   BOTÓN DE CONFIGURACIÓN DEL USUARIO
+   ===================================================== */
+
+   .user-card {
+    position: relative;
+}
+
+.user-settings-button {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border-radius: 12px;
+    border: 1px solid rgba(246,166,9,.25);
+
+    background: rgba(246,166,9,.09);
+    color: #D4B477;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.user-settings-button {
+    margin-left: auto;
+}
+
+.user-settings-button:active {
+    transform: scale(.92);
+    background: rgba(246,166,9,.20);
+}
+
+.user-settings-button svg {
+    display: block;
+}
+
+.user-settings-button:hover {
+    box-shadow: 0 0 15px rgba(246,166,9,.18);
+}
+
+/* =====================================================
+   CONFIGURACIÓN CRYPTO MINE TMA
+   ===================================================== */
+
+   .settings-modal {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    box-sizing: border-box;
+
+    z-index: 12000;
+}
+
+.settings-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(3,6,13,.82);
+
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+}
+
+.settings-panel {
+    position: relative;
+
+    width: 100%;
+    max-width: 460px;
+
+    max-height: 88vh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    background: linear-gradient(
+        180deg,
+        #1b2230,
+        #101621
+    );
+
+    border: 1px solid rgba(246,166,9,.25);
+
+    box-shadow: 0 25px 70px rgba(0,0,0,.65);
+
+    animation: settingsAppear .25s ease;
+}
+
+.settings-header {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px;
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+
+    background: #192130;
+}
+
+.settings-eyebrow {
+    color: #D4B477;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.settings-header h2 {
+    color: #fff;
+    font-size: 22px;
+    margin: 5px 0 0;
+}
+
+.settings-close-button {
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.07);
+    color: #fff;
+
+    font-size: 19px;
+
+    cursor: pointer;
+}
+
+.settings-content {
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.settings-section {
+    padding: 17px;
+    margin-bottom: 13px;
+
+    border-radius: 17px;
+
+    background: rgba(255,255,255,.035);
+
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+.settings-section h3 {
+    color: #fff;
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.settings-section p {
+    color: #9aa4b8;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 13px;
+}
+
+.settings-avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-avatar-preview {
+    flex: 0 0 54px;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(246,166,9,.12);
+    border: 1px solid rgba(246,166,9,.28);
+
+    font-size: 27px;
+}
+
+.settings-avatar-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.settings-avatar-info strong {
+    color: #fff;
+    font-size: 13px;
+}
+
+.settings-avatar-info p {
+    margin: 4px 0 0;
+}
+
+.settings-pending {
+    color: #D4B477;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.settings-volume-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #c5ccda;
+    font-size: 12px;
+
+    margin-top: 12px;
+}
+
+.settings-volume-row strong {
+    color: #f6a609;
+    font-size: 13px;
+}
+
+.settings-slider {
+    display: block;
+
+    width: 100%;
+    height: 6px;
+
+    margin: 15px 0 3px;
+
+    accent-color: #f6a609;
+
+    cursor: pointer;
+}
+
+.settings-language-select {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 0 13px;
+
+    color: #fff;
+
+    background: #202a3b;
+
+    border: 1px solid rgba(246,166,9,.20);
+    border-radius: 12px;
+
+    outline: none;
+    font-size: 14px;
+}
+
+.settings-language-select option {
+    color: #fff;
+    background: #192130;
+}
+
+.settings-option-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 0;
+
+    color: #c5ccda;
+    font-size: 13px;
+
+    border-top: 1px solid rgba(255,255,255,.06);
+}
+
+#notification-sound-card {
+    margin-top: 10px;
+}
+
+@keyframes settingsAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 360px) {
+    .settings-modal {
+        padding: 8px;
+    }
+
+    .settings-panel {
+        max-height: 92vh;
+    }
+
+    .settings-header {
+        padding: 16px;
+    }
+
+    .settings-content {
+        padding: 11px;
+    }
+
+    .settings-section {
+        padding: 14px;
+    }
+}
+
     </style>
 </head>
 <body>
@@ -3632,6 +3958,47 @@ style="display:none;">
                 </div>
         
                 </div>
+                <button
+    id="btn-open-settings"
+    class="user-settings-button"
+    type="button"
+    aria-label="Abrir configuración"
+    title="Configuración">
+
+    <svg
+        viewBox="0 0 24 24"
+        width="23"
+        height="23"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+
+        <circle cx="12" cy="12" r="3"/>
+
+        <path d="
+            M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06
+            -1.7 1.7-.06-.06a1.7 1.7 0 0 0-1.88-.34
+            1.7 1.7 0 0 0-1.03 1.56V20h-2.4v-.2
+            a1.7 1.7 0 0 0-1.03-1.56
+            1.7 1.7 0 0 0-1.88.34l-.06.06
+            -1.7-1.7.06-.06A1.7 1.7 0 0 0 8.4 15
+            1.7 1.7 0 0 0 6.84 14H6.6v-2.4h.24
+            A1.7 1.7 0 0 0 8.4 10
+            1.7 1.7 0 0 0 8.06 8.12L8 8.06l1.7-1.7
+            .06.06a1.7 1.7 0 0 0 1.88.34
+            A1.7 1.7 0 0 0 12.67 5.2V5h2.4v.2
+            a1.7 1.7 0 0 0 1.03 1.56
+            1.7 1.7 0 0 0 1.88-.34l.06-.06
+            1.7 1.7-.06.06A1.7 1.7 0 0 0 19.4 10
+            1.7 1.7 0 0 0 20.96 11.6h.24V14h-.24
+            A1.7 1.7 0 0 0 19.4 15Z"/>
+
+    </svg>
+
+</button>
         
             </div>
         
@@ -3667,6 +4034,266 @@ style="display:none;">
             </div>
         
         </header>
+
+        <!-- =====================================================
+     PANEL PRINCIPAL DE CONFIGURACIÓN
+     ===================================================== -->
+
+<div
+id="settings-modal"
+class="settings-modal"
+aria-hidden="true">
+
+<div
+    id="settings-backdrop"
+    class="settings-backdrop">
+</div>
+
+<section
+    class="settings-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-title">
+
+    <div class="settings-header">
+
+        <div>
+            <span class="settings-eyebrow">
+                CRYPTO MINE TMA
+            </span>
+
+            <h2 id="settings-title">
+                ⚙️ Configuración
+            </h2>
+        </div>
+
+        <button
+            id="btn-close-settings"
+            class="settings-close-button"
+            type="button"
+            aria-label="Cerrar configuración">
+
+            ✕
+        </button>
+
+    </div>
+
+    <div class="settings-content">
+
+        <!-- PERFIL Y AVATAR -->
+
+        <div class="settings-section">
+
+            <h3>👤 Perfil y avatar</h3>
+
+            <div class="settings-avatar-row">
+
+                <div
+                    id="settings-avatar-preview"
+                    class="settings-avatar-preview">
+
+                    🛡️
+
+                </div>
+
+                <div class="settings-avatar-info">
+
+                    <strong id="settings-avatar-name">
+                        Mi avatar
+                    </strong>
+
+                    <p>
+                        Personaliza la imagen que representa
+                        tu cuenta.
+                    </p>
+
+                </div>
+
+                <span class="settings-pending">
+                    Próximo
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- VOLUMEN GENERAL -->
+
+        <div class="settings-section">
+
+            <h3>🔊 Sonido de juegos</h3>
+
+            <p>
+                Volumen de ruleta, juegos, minería,
+                recompensas y efectos.
+            </p>
+
+            <div class="settings-volume-row">
+
+                <span>Volumen general</span>
+
+                <strong id="game-volume-value">
+                    75%
+                </strong>
+
+            </div>
+
+            <input
+                id="game-volume-slider"
+                class="settings-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="75">
+
+        </div>
+
+
+        <!-- SONIDO DE NOTIFICACIONES -->
+
+        <div class="settings-section">
+
+            <h3>🔔 Notificaciones</h3>
+
+            <p>
+                Control independiente del sonido de
+                las notificaciones.
+            </p>
+
+            <!-- MOVER AQUÍ EL BLOQUE EXISTENTE
+                 notification-sound-card -->
+
+            <div
+                id="notification-sound-card"
+                class="notification-sound-card">
+
+                <div class="notification-sound-icon">
+                    🔔
+                </div>
+
+                <div class="notification-sound-info">
+
+                    <div class="notification-sound-title">
+                        Sonido de notificaciones
+                    </div>
+
+                    <div class="notification-sound-description">
+                        Activa un sonido cuando llegue
+                        una nueva notificación.
+                    </div>
+
+                </div>
+
+                <button
+                    id="btn-notification-sound"
+                    class="notification-sound-button"
+                    type="button"
+                    aria-label="Activar sonido de notificaciones">
+
+                    <span id="notification-sound-button-icon">
+                        🔕
+                    </span>
+
+                    <span id="notification-sound-button-label">
+                        Activar
+                    </span>
+
+                </button>
+
+            </div>
+
+            <div class="settings-volume-row">
+
+                <span>Volumen de notificaciones</span>
+
+                <strong id="notification-volume-value">
+                    100%
+                </strong>
+
+            </div>
+
+            <input
+                id="notification-volume-slider"
+                class="settings-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="100">
+
+        </div>
+
+
+        <!-- IDIOMA -->
+
+        <div class="settings-section">
+
+            <h3>🌐 Idioma</h3>
+
+            <p>
+                Selecciona el idioma de la aplicación.
+            </p>
+
+            <select
+                id="settings-language"
+                class="settings-language-select">
+
+                <option value="es" selected>
+                    🇳🇮 Español
+                </option>
+
+                <option value="en">
+                    🇺🇸 English
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- MÁS OPCIONES -->
+
+        <div class="settings-section">
+
+            <h3>✨ Personalización</h3>
+
+            <div class="settings-option-row">
+
+                <span>Vibración</span>
+
+                <span class="settings-pending">
+                    Próximo
+                </span>
+
+            </div>
+
+            <div class="settings-option-row">
+
+                <span>Animaciones y efectos visuales</span>
+
+                <span class="settings-pending">
+                    Próximo
+                </span>
+
+            </div>
+
+            <div class="settings-option-row">
+
+                <span>Acerca de Crypto Mine</span>
+
+                <span class="settings-pending">
+                    Próximo
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
 
         <main id="main-content">
             
@@ -12800,7 +13427,7 @@ if (!adOk) {
 
     alert(
         `🎁 Ciclo completado. Se acreditaron ` +
-        `${reward.toFixed(4)} TRX.`
+        `${reward.toFixed(8)} TRX.`
     );
 
 
@@ -13416,6 +14043,87 @@ alert(
 }
             });
         }
+
+        // =====================================================
+// APERTURA Y CIERRE DE CONFIGURACIÓN
+// =====================================================
+
+const settingsModal =
+    document.getElementById("settings-modal");
+
+const settingsOpenButton =
+    document.getElementById("btn-open-settings");
+
+const settingsCloseButton =
+    document.getElementById("btn-close-settings");
+
+const settingsBackdrop =
+    document.getElementById("settings-backdrop");
+
+
+function openSettings() {
+
+    if (!settingsModal) return;
+
+    settingsModal.style.display = "flex";
+
+    settingsModal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeSettings() {
+
+    if (!settingsModal) return;
+
+    settingsModal.style.display = "none";
+
+    settingsModal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.style.overflow = "";
+}
+
+
+settingsOpenButton?.addEventListener(
+    "click",
+    openSettings
+);
+
+
+settingsCloseButton?.addEventListener(
+    "click",
+    closeSettings
+);
+
+
+settingsBackdrop?.addEventListener(
+    "click",
+    closeSettings
+);
+
+
+document.addEventListener(
+    "keydown",
+    (event) => {
+
+        if (
+            event.key === "Escape" &&
+            settingsModal?.style.display === "flex"
+        ) {
+
+            closeSettings();
+
+        }
+
+    }
+);
     </script>
 
 <audio

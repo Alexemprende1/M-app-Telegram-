@@ -3421,17 +3421,23 @@ cursor:pointer;
 }
 
 /* =====================================================
-   BOTÓN DE CONFIGURACIÓN DEL USUARIO
+   BOTÓN CONFIGURACIÓN DENTRO DEL PERFIL
    ===================================================== */
 
-   .user-card {
+   .profile-identity-card {
     position: relative;
 }
 
-.user-settings-button {
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
+.profile-settings-button {
+    position: absolute;
+
+    top: 16px;
+    left: 16px;
+
+    z-index: 5;
+
+    width: 46px;
+    height: 46px;
 
     display: flex;
     align-items: center;
@@ -3439,35 +3445,37 @@ cursor:pointer;
 
     padding: 0;
 
-    border-radius: 12px;
+    border-radius: 13px;
+
     border: 1px solid rgba(246,166,9,.25);
 
-    background: rgba(246,166,9,.09);
+    background: rgba(5,8,15,.85);
+
     color: #D4B477;
 
     cursor: pointer;
 
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.30);
+
     transition:
-        background .2s ease,
         transform .2s ease,
+        background .2s ease,
         box-shadow .2s ease;
 }
 
-.user-settings-button {
-    margin-left: auto;
-}
-
-.user-settings-button:active {
+.profile-settings-button:active {
     transform: scale(.92);
-    background: rgba(246,166,9,.20);
+    background: rgba(246,166,9,.18);
 }
 
-.user-settings-button svg {
+.profile-settings-button:hover {
+    box-shadow:
+        0 0 17px rgba(246,166,9,.22);
+}
+
+.profile-settings-button svg {
     display: block;
-}
-
-.user-settings-button:hover {
-    box-shadow: 0 0 15px rgba(246,166,9,.18);
 }
 
 /* =====================================================
@@ -3958,47 +3966,6 @@ style="display:none;">
                 </div>
         
                 </div>
-                <button
-    id="btn-open-settings"
-    class="user-settings-button"
-    type="button"
-    aria-label="Abrir configuración"
-    title="Configuración">
-
-    <svg
-        viewBox="0 0 24 24"
-        width="23"
-        height="23"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
-        <circle cx="12" cy="12" r="3"/>
-
-        <path d="
-            M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06
-            -1.7 1.7-.06-.06a1.7 1.7 0 0 0-1.88-.34
-            1.7 1.7 0 0 0-1.03 1.56V20h-2.4v-.2
-            a1.7 1.7 0 0 0-1.03-1.56
-            1.7 1.7 0 0 0-1.88.34l-.06.06
-            -1.7-1.7.06-.06A1.7 1.7 0 0 0 8.4 15
-            1.7 1.7 0 0 0 6.84 14H6.6v-2.4h.24
-            A1.7 1.7 0 0 0 8.4 10
-            1.7 1.7 0 0 0 8.06 8.12L8 8.06l1.7-1.7
-            .06.06a1.7 1.7 0 0 0 1.88.34
-            A1.7 1.7 0 0 0 12.67 5.2V5h2.4v.2
-            a1.7 1.7 0 0 0 1.03 1.56
-            1.7 1.7 0 0 0 1.88-.34l.06-.06
-            1.7 1.7-.06.06A1.7 1.7 0 0 0 19.4 10
-            1.7 1.7 0 0 0 20.96 11.6h.24V14h-.24
-            A1.7 1.7 0 0 0 19.4 15Z"/>
-
-    </svg>
-
-</button>
         
             </div>
         
@@ -4298,7 +4265,69 @@ aria-hidden="true">
         <main id="main-content">
             
             <section id="tab-profile" class="tab-content active">
-                <div class="card text-center">
+
+                <div class="card text-center profile-identity-card">
+            
+                    <!-- BOTÓN DE CONFIGURACIÓN DEL PERFIL -->
+            
+                    <button
+                        id="btn-open-settings"
+                        class="profile-settings-button"
+                        type="button"
+                        aria-label="Abrir configuración"
+                        aria-haspopup="dialog"
+                        aria-controls="settings-modal">
+            
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="25"
+                            height="25"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+            
+                            <circle cx="12" cy="12" r="3"/>
+            
+                            <path d="
+                                M19.4 15
+                                a1.7 1.7 0 0 0 .34 1.88
+                                l.06.06
+                                -1.7 1.7
+                                -.06-.06
+                                a1.7 1.7 0 0 0-1.88-.34
+                                1.7 1.7 0 0 0-1.03 1.56
+                                V20h-2.4v-.2
+                                a1.7 1.7 0 0 0-1.03-1.56
+                                1.7 1.7 0 0 0-1.88.34
+                                l-.06.06
+                                -1.7-1.7
+                                .06-.06
+                                A1.7 1.7 0 0 0 8.4 15
+                                1.7 1.7 0 0 0 6.84 14
+                                H6.6v-2.4h.24
+                                A1.7 1.7 0 0 0 8.4 10
+                                1.7 1.7 0 0 0 8.06 8.12
+                                L8 8.06l1.7-1.7
+                                .06.06
+                                a1.7 1.7 0 0 0 1.88.34
+                                A1.7 1.7 0 0 0 12.67 5.2
+                                V5h2.4v.2
+                                a1.7 1.7 0 0 0 1.03 1.56
+                                1.7 1.7 0 0 0 1.88-.34
+                                l.06-.06 1.7 1.7
+                                -.06.06
+                                A1.7 1.7 0 0 0 19.4 10
+                                1.7 1.7 0 0 0 20.96 11.6
+                                h.24V14h-.24
+                                A1.7 1.7 0 0 0 19.4 15Z"/>
+            
+                        </svg>
+            
+                    </button>
+            
                     <div class="large-avatar-container">
                         <svg class="large-logo-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                             <path fill="#f6a609" d="M256 0L32 96v160c0 156.6 100.2 216.9 224 256 123.8-39.1 224-99.4 224-256V96L256 0zm0 84.1c39.7 0 71.9 32.2 71.9 71.9s-32.2 71.9-71.9 71.9-71.9-32.2-71.9-71.9 32.2-71.9 71.9-71.9zm0 334.2c-59.5 0-111.4-32.7-138.8-81.2 2.5-46 92.5-71.2 138.8-71.2 46 0 136.3 25.1 138.8 71.2-27.4 48.5-79.3 81.2-138.8 81.2z"/>

@@ -4052,7 +4052,9 @@ aria-hidden="true">
 
         <div class="settings-section">
 
-            <h3 data-i18n="settings.profile">👤 Perfil y avatar</h3>
+            <h3 data-i18n="settings.profile">
+                👤 Perfil y avatar
+             </h3>
 
             <div class="settings-avatar-row">
 
@@ -4221,11 +4223,13 @@ aria-hidden="true">
 
         <div class="settings-section">
 
-            <h3 data-i18n="data-i18n="settings.personalization>✨ Personalización</h3>
+            <h3 data-i18n="settings.personalization"> 
+                ✨ Personalización
+            </h3>
 
             <div class="settings-option-row">
 
-                <span data-i18n="settings.vibration">Vibración</span>
+                <span data-i18n="settings.vibration"> Vibración</span>
 
                 <span class="settings-pending">
                     Próximo
@@ -5627,19 +5631,27 @@ class="btn btn-secondary btn-block">
 
             <section id="tab-wallet" class="tab-content">
                 <div class="card">
-                    <h3>💰 Retiros de Fondos</h3>
-                    <div class="card" id="withdraw-status-card">
 
-                        <h3>⏳ Próximo Retiro</h3>
-                    
+                    <h3 data-i18n="wallet.withdrawals">
+                        💰 Retiros de Fondos
+                    </h3>
+                
+                    <div
+                        class="card"
+                        id="withdraw-status-card">
+                
+                        <h3 data-i18n="wallet.nextWithdrawal">
+                            ⏳ Próximo Retiro
+                        </h3>
+                
                         <p id="withdraw-status">
-                            ✅ Disponible
+                            🟢 Disponible
                         </p>
-                    
+                
                         <p id="withdraw-timer">
                             Disponible
                         </p>
-                    
+                
                     </div>
                     <form id="withdrawal-form">
                         <div class="form-group">
@@ -7507,7 +7519,14 @@ const TRANSLATIONS = {
         "nav.mining": "Minería",
         "nav.wallet": "Billetera",
 
-        "header.balance": "Saldo Total"
+        "header.balance": "Saldo Total",
+
+        "wallet.withdrawals": "💰 Retiros de Fondos",
+"wallet.nextWithdrawal": "⏳ Próximo Retiro",
+"wallet.availableStatus": "🟢 Disponible",
+"wallet.available": "Disponible",
+"wallet.waitingStatus": "🔴 En espera"
+
     },
 
     en: {
@@ -7553,7 +7572,14 @@ const TRANSLATIONS = {
         "nav.mining": "Mining",
         "nav.wallet": "Wallet",
 
-        "header.balance": "Total Balance"
+        "header.balance": "Total Balance",
+
+        "wallet.withdrawals": "💰 Withdrawals",
+"wallet.nextWithdrawal": "⏳ Next Withdrawal",
+"wallet.availableStatus": "🟢 Available",
+"wallet.available": "Available",
+"wallet.waitingStatus": "🔴 Waiting"
+
     }
 
 };
@@ -9500,16 +9526,16 @@ try {
     const data =
         result?.data ?? result;
 
-    if (data?.available === true) {
+        if (data?.available === true) {
 
-        status.innerText =
-            "🟢 Disponible";
+status.innerText =
+    t("wallet.availableStatus");
 
-        timer.innerText =
-            "Disponible";
+timer.innerText =
+    t("wallet.available");
 
-        return;
-    }
+return;
+}
 
     let seconds =
         parseInt(data?.seconds ?? 0, 10);
@@ -9529,8 +9555,8 @@ try {
     const secs =
         seconds % 60;
 
-    status.innerText =
-        "🔴 En espera";
+        status.innerText =
+        t("wallet.waitingStatus");
 
     timer.innerText =
         `${hours.toString().padStart(2, "0")}:` +

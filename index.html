@@ -4029,7 +4029,8 @@ aria-hidden="true">
                 CRYPTO MINE TMA
             </span>
 
-            <h2 id="settings-title">
+            <h2 id="settings-title"
+            data-i18n="settings.title">
                 ⚙️ Configuración
             </h2>
         </div>
@@ -4051,7 +4052,7 @@ aria-hidden="true">
 
         <div class="settings-section">
 
-            <h3>👤 Perfil y avatar</h3>
+            <h3 data-i18n="settings.profile">👤 Perfil y avatar</h3>
 
             <div class="settings-avatar-row">
 
@@ -4065,13 +4066,13 @@ aria-hidden="true">
 
                 <div class="settings-avatar-info">
 
-                    <strong id="settings-avatar-name">
-                        Mi avatar
+                    <strong id="settings-avatar-name"
+                    data-i18n="settings.avatarName">
+                        Mi Avatar
                     </strong>
 
-                    <p>
-                        Personaliza la imagen que representa
-                        tu cuenta.
+                    <p data-i18n="settings.avatarDescription">
+                        Personaliza la imagen que representa tu cuenta.
                     </p>
 
                 </div>
@@ -4089,16 +4090,14 @@ aria-hidden="true">
 
         <div class="settings-section">
 
-            <h3>🔊 Sonido de juegos</h3>
-
-            <p>
+            <p data-i18n="settings.gamesDescription">
                 Volumen de ruleta, juegos, minería,
                 recompensas y efectos.
             </p>
 
             <div class="settings-volume-row">
 
-                <span>Volumen general</span>
+                <span data-i18n="settings.generalVolume">Volumen general</span>
 
                 <strong id="game-volume-value">
                     75%
@@ -4142,7 +4141,7 @@ aria-hidden="true">
                 <div class="notification-sound-info">
 
                     <div class="notification-sound-title">
-                        Sonido de notificaciones
+                        <span data-i18n="settings.notificationSoundTitle"> Sonido de notificaciones</span>
                     </div>
 
                     <div class="notification-sound-description">
@@ -4156,7 +4155,7 @@ aria-hidden="true">
                     id="btn-notification-sound"
                     class="notification-sound-button"
                     type="button"
-                    aria-label="Activar sonido de notificaciones">
+                    aria-label="settings.notificationSoundButtonLabel">
 
                     <span id="notification-sound-button-icon">
                         🔕
@@ -4172,7 +4171,7 @@ aria-hidden="true">
 
             <div class="settings-volume-row">
 
-                <span>Volumen de notificaciones</span>
+                <span data-i18n="settings.notificationVolume">Volumen de notificaciones</span>
 
                 <strong id="notification-volume-value">
                     100%
@@ -4195,9 +4194,9 @@ aria-hidden="true">
 
         <div class="settings-section">
 
-            <h3>🌐 Idioma</h3>
+            <h3 data-i18n="settings.language"> 🌐 Idioma</h3>
 
-            <p>
+            <p data-i18n="settings.languageDescription">
                 Selecciona el idioma de la aplicación.
             </p>
 
@@ -4222,11 +4221,11 @@ aria-hidden="true">
 
         <div class="settings-section">
 
-            <h3>✨ Personalización</h3>
+            <h3 data-i18n="data-i18n="settings.personalization>✨ Personalización</h3>
 
             <div class="settings-option-row">
 
-                <span>Vibración</span>
+                <span data-i18n="settings.vibration">Vibración</span>
 
                 <span class="settings-pending">
                     Próximo
@@ -4236,7 +4235,7 @@ aria-hidden="true">
 
             <div class="settings-option-row">
 
-                <span>Animaciones y efectos visuales</span>
+                <span data-i18n="settings.animations"> Animaciones y efectos visuales</span>
 
                 <span class="settings-pending">
                     Próximo
@@ -4246,7 +4245,7 @@ aria-hidden="true">
 
             <div class="settings-option-row">
 
-                <span>Acerca de Crypto Mine</span>
+                <span data-i18n="settings.about">Acerca de Crypto Mine</span>
 
                 <span class="settings-pending">
                     Próximo
@@ -4338,10 +4337,10 @@ aria-hidden="true">
                     <p class="id-badge">ID: <span id="prof-id">-</span></p>
                 </div>
                 <div class="grid-stats">
-                    <div class="stat-box"><h5>Balance Retirable</h5><p id="stat-withdrawable">0.00</p></div>
-                    <div class="stat-box"><h5>Total Minado</h5><p id="stat-mined">0.00</p></div>
-                    <div class="stat-box"><h5>Referidos Válidos</h5><p id="stat-referrals">0</p></div>
-                    <div class="stat-box"><h5>Miembro Desde</h5><p id="stat-date">-</p></div>
+                    <div class="stat-box"><h5> data-i18n="profile.withdrawable"> Balance Retirable</h5><p id="stat-withdrawable">0.00</p></div>
+                    <div class="stat-box"><h5> data-i18n="profile.mined"> Total Minado</h5><p id="stat-mined">0.00</p></div>
+                    <div class="stat-box"><h5> data-i18n="profile.referrals"> Referidos Válidos</h5><p id="stat-referrals">0</p></div>
+                    <div class="stat-box"><h5> data-i18n="profile.date"> Miembro Desde</h5><p id="stat-date">-</p></div>
                 </div>
                
 <div
@@ -7428,6 +7427,259 @@ if (notificationSoundUnlocked) {
     );
 }
 
+// =====================================================
+// SISTEMA DE IDIOMAS CRYPTO MINE TMA
+// =====================================================
+
+const LANGUAGE_STORAGE_KEY =
+    `crypto_mine_language_${tg?.initDataUnsafe?.user?.id || "guest"}`;
+
+
+// Traducciones iniciales
+
+const TRANSLATIONS = {
+
+    es: {
+        "settings.title": "⚙️ Configuración",
+        "settings.avatar": "Perfil y avatar",
+        "settings.avatarName": "Mi avatar",
+        "settings.avatarDescription": "Personaliza la imagen que representa tu cuenta.",
+
+        "settings.gamesSound": "🔊 Sonido de juegos",
+        "settings.gamesDescription": "Volumen de ruleta, juegos, minería, recompensas y efectos.",
+        "settings.generalVolume": "Volumen general",
+
+        "settings.notifications": "🔔 Notificaciones",
+        "settings.notificationsDescription": "Control independiente del sonido de las notificaciones.",
+        "settings.notificationSound": "Sonido de notificaciones",
+        "settings.notificationDescription": "Activa un sonido cuando llegue una nueva notificación.",
+        "settings.notificationVolume": "Volumen de notificaciones",
+
+        "settings.language": "🌐 Idioma",
+        "settings.languageDescription": "Selecciona el idioma de la aplicación.",
+
+        "settings.personalization": "✨ Personalización",
+        "settings.vibration": "Vibración",
+        "settings.animations": "Animaciones y efectos visuales",
+        "settings.about": "Acerca de Crypto Mine",
+        "settings.next": "Próximo",
+
+        "settings.enabled": "Activado",
+        "settings.activate": "Activar",
+        "settings.disableSound": "Desactivar sonido de notificaciones",
+        "settings.enableSound": "Activar sonido de notificaciones",
+
+        "profile.withdrawable": "BALANCE RETIRABLE",
+        "profile.mined": "TOTAL MINADO",
+        "profile.referrals": "REFERIDOS VÁLIDOS",
+        "profile.member": "MIEMBRO DESDE",
+        "profile.active": "Activo",
+
+        "nav.profile": "Perfil",
+        "nav.tasks": "Tareas",
+        "nav.games": "Juegos",
+        "nav.referrals": "Referidos",
+        "nav.mining": "Minería",
+        "nav.wallet": "Billetera",
+
+        "header.balance": "Saldo Total"
+    },
+
+    en: {
+        "settings.title": "⚙️ Settings",
+        "settings.avatar": "Profile and avatar",
+        "settings.avatarName": "My avatar",
+        "settings.avatarDescription": "Customize the image that represents your account.",
+
+        "settings.gamesSound": "🔊 Game sounds",
+        "settings.gamesDescription": "Volume for roulette, games, mining, rewards and effects.",
+        "settings.generalVolume": "General volume",
+
+        "settings.notifications": "🔔 Notifications",
+        "settings.notificationsDescription": "Independent notification sound control.",
+        "settings.notificationSound": "Notification sound",
+        "settings.notificationDescription": "Play a sound when a new notification arrives.",
+        "settings.notificationVolume": "Notification volume",
+
+        "settings.language": "🌐 Language",
+        "settings.languageDescription": "Select the application language.",
+
+        "settings.personalization": "✨ Personalization",
+        "settings.vibration": "Vibration",
+        "settings.animations": "Animations and visual effects",
+        "settings.about": "About Crypto Mine",
+        "settings.next": "Coming soon",
+
+        "settings.enabled": "Enabled",
+        "settings.activate": "Enable",
+        "settings.disableSound": "Disable notification sound",
+        "settings.enableSound": "Enable notification sound",
+
+        "profile.withdrawable": "WITHDRAWABLE BALANCE",
+        "profile.mined": "TOTAL MINED",
+        "profile.referrals": "VALID REFERRALS",
+        "profile.member": "MEMBER SINCE",
+        "profile.active": "Active",
+
+        "nav.profile": "Profile",
+        "nav.tasks": "Tasks",
+        "nav.games": "Games",
+        "nav.referrals": "Referrals",
+        "nav.mining": "Mining",
+        "nav.wallet": "Wallet",
+
+        "header.balance": "Total Balance"
+    }
+
+};
+
+
+// Recuperar idioma guardado
+
+function getSavedLanguage() {
+
+    try {
+
+        const saved =
+            localStorage.getItem(
+                LANGUAGE_STORAGE_KEY
+            );
+
+        return saved === "en" ? "en" : "es";
+
+    } catch (error) {
+
+        console.warn(
+            "No fue posible recuperar el idioma:",
+            error
+        );
+
+        return "es";
+
+    }
+
+}
+
+
+let currentLanguage = getSavedLanguage();
+
+
+// Obtener una traducción
+
+function t(key) {
+
+    return (
+        TRANSLATIONS[currentLanguage]?.[key] ??
+        TRANSLATIONS.es[key] ??
+        key
+    );
+
+}
+
+
+// Aplicar traducciones a elementos HTML
+
+function applyLanguage() {
+
+    document.documentElement.lang =
+        currentLanguage;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key =
+            element.dataset.i18n;
+
+        element.textContent =
+            t(key);
+
+    });
+
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+
+        element.placeholder =
+            t(element.dataset.i18nPlaceholder);
+
+    });
+
+
+    document.querySelectorAll("[data-i18n-title]").forEach(element => {
+
+        element.title =
+            t(element.dataset.i18nTitle);
+
+    });
+
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+
+        element.setAttribute(
+            "aria-label",
+            t(element.dataset.i18nAria)
+        );
+
+    });
+
+}
+
+
+// Conectar selector de idioma
+
+const languageSelect =
+    document.getElementById("settings-language");
+
+
+if (languageSelect) {
+
+    languageSelect.value =
+        currentLanguage;
+
+    languageSelect.addEventListener(
+        "change",
+        () => {
+
+            const selected =
+                languageSelect.value;
+
+            if (
+                selected !== "es" &&
+                selected !== "en"
+            ) {
+                return;
+            }
+
+            currentLanguage = selected;
+
+            try {
+
+                localStorage.setItem(
+                    LANGUAGE_STORAGE_KEY,
+                    currentLanguage
+                );
+
+            } catch (error) {
+
+                console.warn(
+                    "No fue posible guardar el idioma:",
+                    error
+                );
+
+            }
+
+            applyLanguage();
+
+            updateNotificationSoundButton();
+
+        }
+    );
+
+}
+
+
+// Aplicar idioma guardado al iniciar
+
+applyLanguage();
+
 
 /* =====================================================
    ACTUALIZAR BOTÓN DE SONIDO
@@ -7450,39 +7702,35 @@ function updateNotificationSoundButton() {
             "notification-sound-button-label"
         );
 
-    if (
-        !button ||
-        !icon ||
-        !label
-    ) {
-        return;
-    }
+        if (notificationSoundUnlocked) {
 
-    if (notificationSoundUnlocked) {
+button.classList.add("enabled");
 
-        button.classList.add("enabled");
+button.setAttribute(
+    "aria-label",
+    t("settings.disableSound")
+);
 
-        button.setAttribute(
-            "aria-label",
-            "Desactivar sonido de notificaciones"
-        );
+icon.textContent = "🔔";
 
-        icon.textContent = "🔔";
-        label.textContent = "Activado";
+label.textContent =
+    t("settings.enabled");
 
-    } else {
+} else {
 
-        button.classList.remove("enabled");
+button.classList.remove("enabled");
 
-        button.setAttribute(
-            "aria-label",
-            "Activar sonido de notificaciones"
-        );
+button.setAttribute(
+    "aria-label",
+    t("settings.enableSound")
+);
 
-        icon.textContent = "🔕";
-        label.textContent = "Activar";
+icon.textContent = "🔕";
 
-    }
+label.textContent =
+    t("settings.activate");
+
+}
 
 }
 

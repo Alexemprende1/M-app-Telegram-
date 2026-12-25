@@ -4502,20 +4502,14 @@ stroke-width="1"
 
         <div class="coupon-premium-info">
 
-            <h3>
-
+            <h3 data-i18n="coupon.title">
                 CUPONES PROMOCIONALES
-
             </h3>
-
-            <p>
-
+            
+            <p data-i18n="coupon.description">
                 Canjea códigos y obtén recompensas como TRX,
-                baterías,miner Energy,
-                tickets y más.
-
+                baterías, miner Energy, tickets y más.
             </p>
-
         </div>
 
         <div class="coupon-arrow">
@@ -5397,8 +5391,13 @@ class="btn btn-secondary btn-block">
 
             <section id="tab-referrals" class="tab-content">
                 <div class="card">
-                    <h3>👥 INVITA AMIGOS Y GANA DINERO</h3>
-                    <p class="text-muted">Recibe automáticamente el 10% 4% 1% de comisión en 3 niveles.</p>
+                    <h3 data-i18n="referrals.title">
+                        👥 INVITA AMIGOS Y GANA DINERO
+                    </h3>
+                    
+                    <p class="text-muted" data-i18n="referrals.description">
+                        Recibe automáticamente el 10%, 4% y 1% de comisión en 3 niveles.
+                    </p>
                     <div class="invite-link-box">
                         <input type="text" id="referral-url" class="form-control" readonly value="Cargando enlace...">
                         <button id="btn-copy-ref" class="btn btn-primary">Copiar</button>
@@ -5407,16 +5406,29 @@ class="btn btn-secondary btn-block">
                 <div class="grid-stats">
 
                     <div class="stat-box">
-                        <h5>Nivel 1 (10%)</h5>
+                        <h5 data-i18n="referrals.level1">NIVEL 1 (10%)</h5>
                         <p id="level1-count">0</p>
                         <small id="level1-earnings">0.00000000 TRX</small>
                     </div>
                 
                     <div class="stat-box">
-                        <h5>Nivel 2 (4%)</h5>
+                        <h5 data-i18n="referrals.level2">NIVEL 2 (4%)</h5>
                         <p id="level2-count">0</p>
                         <small id="level2-earnings">0.00000000 TRX</small>
                     </div>
+                
+                    <div class="stat-box">
+                        <h5 data-i18n="referrals.level3">NIVEL 3 (1%)</h5>
+                        <p id="level3-count">0</p>
+                        <small id="level3-earnings">0.00000000 TRX</small>
+                    </div>
+                
+                    <div class="stat-box">
+                        <h5 data-i18n="referrals.totalEarned">TOTAL GANADO</h5>
+                        <p id="ref-total-earnings">0.00000000 TRX</p>
+                    </div>
+                
+                </div>
                 
                     <div class="stat-box">
                         <h5>Nivel 3 (1%)</h5>
@@ -7477,6 +7489,7 @@ const LANGUAGE_STORAGE_KEY =
 const TRANSLATIONS = {
 
     es: {
+    "settings.profile": "👤 Perfil y avatar",
         "settings.title": "⚙️ Configuración",
         "settings.avatar": "Perfil y avatar",
         "settings.avatarName": "Mi avatar",
@@ -7506,6 +7519,18 @@ const TRANSLATIONS = {
         "settings.disableSound": "Desactivar sonido de notificaciones",
         "settings.enableSound": "Activar sonido de notificaciones",
 
+        // PERFIL Y CUPONES
+"coupon.title": "CUPONES PROMOCIONALES",
+"coupon.description": "Canjea códigos y obtén recompensas como TRX, baterías, energía minera, tickets y más.",
+
+// REFERIDOS
+"referrals.title": "👥 INVITA AMIGOS Y GANA DINERO",
+"referrals.description": "Recibe automáticamente el 10%, 4% y 1% de comisión en 3 niveles.",
+"referrals.level1": "NIVEL 1 (10%)",
+"referrals.level2": "NIVEL 2 (4%)",
+"referrals.level3": "NIVEL 3 (1%)",
+"referrals.totalEarned": "TOTAL GANADO",
+
         "profile.withdrawable": "BALANCE RETIRABLE",
         "profile.mined": "TOTAL MINADO",
         "profile.referrals": "REFERIDOS VÁLIDOS",
@@ -7530,6 +7555,7 @@ const TRANSLATIONS = {
     },
 
     en: {
+        "settings.profile": "👤 Profile and avatar",
         "settings.title": "⚙️ Settings",
         "settings.avatar": "Profile and avatar",
         "settings.avatarName": "My avatar",
@@ -7558,6 +7584,18 @@ const TRANSLATIONS = {
         "settings.activate": "Enable",
         "settings.disableSound": "Disable notification sound",
         "settings.enableSound": "Enable notification sound",
+
+        // PROFILE AND COUPONS
+"coupon.title": "PROMOTIONAL COUPONS",
+"coupon.description": "Redeem codes and earn rewards such as TRX, batteries, mining energy, tickets and more.",
+
+// REFERRALS
+"referrals.title": "👥 INVITE FRIENDS AND EARN MONEY",
+"referrals.description": "Automatically earn commissions of 10%, 4% and 1% across 3 levels.",
+"referrals.level1": "LEVEL 1 (10%)",
+"referrals.level2": "LEVEL 2 (4%)",
+"referrals.level3": "LEVEL 3 (1%)",
+"referrals.totalEarned": "TOTAL EARNED",
 
         "profile.withdrawable": "WITHDRAWABLE BALANCE",
         "profile.mined": "TOTAL MINED",

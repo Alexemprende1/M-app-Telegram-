@@ -4534,29 +4534,31 @@ stroke-width="1"
 
                 <!-- SELECTOR INTERNO TAREAS / RULETA -->
 
-<div class="tasks-subnav">
+                <div class="tasks-subnav">
 
-    <button
-        type="button"
-        class="tasks-subtab active"
-        data-subtab="tasks-view"
-        aria-selected="true">
-
-        📋 Tareas
-
-    </button>
-
-    <button
-        type="button"
-        class="tasks-subtab"
-        data-subtab="roulette-view"
-        aria-selected="false">
-
-        🎯 Ruleta
-
-    </button>
-
-</div>
+                    <button
+                        type="button"
+                        class="tasks-subtab active"
+                        data-subtab="tasks-view"
+                        aria-selected="true"
+                        data-i18n="tasks.tab">
+                
+                        📋 Tareas
+                
+                    </button>
+                
+                    <button
+                        type="button"
+                        class="tasks-subtab"
+                        data-subtab="roulette-view"
+                        aria-selected="false"
+                        data-i18n="roulette.tab">
+                
+                        🎯 Ruleta
+                
+                    </button>
+                
+                </div>
 
 <!-- VISTA DE TAREAS -->
 
@@ -4785,26 +4787,22 @@ fill="url(#goldGradient)"/>
                     </svg>
                 
                     <h3>
-                        🎁 Cofre Diario
+                        <span data-i18n="chest.title">🎁 Cofre Diario</span>
                         <span id="chest-info" class="info-icon">ℹ️</span>
                     </h3>
-                
-                    <p>
+                    
+                    <p data-i18n="chest.description">
                         Reclama una recompensa gratuita cada 24 horas.
                     </p>
-                
+                    
                     <p>
-                        Estado:
-                        <span id="daily-chest-status">
-                            🟢 Disponible
-                        </span>
+                        <span data-i18n="chest.statusLabel">Estado:</span>
+                        <span id="daily-chest-status">🟢 Disponible</span>
                     </p>
-                
+                    
                     <p>
-                        Próxima apertura:
-                        <span id="daily-chest-timer">
-                            Disponible
-                        </span>
+                        <span data-i18n="chest.nextOpening">Próxima apertura:</span>
+                        <span id="daily-chest-timer">Disponible</span>
                     </p>
                 
                     <button
@@ -4823,10 +4821,12 @@ fill="url(#goldGradient)"/>
 
                 <div class="card">
 
-                    <h3>📢 Tareas Sociales Disponibles</h3>
-                
-                    <p class="text-muted">
-                        Completa los siguientes desafíos para añadir fondos extras
+                    <h3 data-i18n="tasks.socialTitle">
+                        📢 Tareas Sociales Disponibles
+                    </h3>
+                    
+                    <p class="text-muted" data-i18n="tasks.socialDescription">
+                        Completa los siguientes desafíos para añadir fondos extras.
                     </p>
                 
                     <div id="social-tasks-container"></div>
@@ -4840,8 +4840,13 @@ fill="url(#goldGradient)"/>
                 <div id="roulette-view" class="tasks-subview">
                     
                 <div class="card text-center" style="margin-bottom: 16px;">
-                    <h3>🎯 Ruleta de la Fortuna</h3>
-                    <p class="text-muted">Gira y gana premios directos en TRX cada 1 hora</p>
+                    <h3 data-i18n="roulette.title">
+                        🎯 Ruleta de la Fortuna
+                    </h3>
+                    
+                    <p class="text-muted" data-i18n="roulette.description">
+                        Gira y gana premios directos en TRX cada 1 hora.
+                    </p>
                     <div id="wheel-timer" class="text-center" style="
     color:#f6a609;
     font-size:1.2rem;
@@ -4853,7 +4858,10 @@ fill="url(#goldGradient)"/>
 
 <div class="bonus-spins-card">
 
-    🎁 Giros Bonus:
+    <span data-i18n="roulette.bonusSpins">
+        🎁 Giros Bonus:
+    </span>
+
     <span id="bonus-spins-count">0</span>
 
 </div>
@@ -4923,7 +4931,9 @@ fill="url(#goldGradient)"/>
 
                 <div class="card">
 
-                    <h3>🎁 Historial de Ruleta</h3>
+                    <h3 data-i18n="roulette.history">
+                        🎁 Historial de Ruleta
+                    </h3>
                 
                     <div
     id="wheel-history"
@@ -4939,34 +4949,40 @@ fill="url(#goldGradient)"/>
                 </div>
 
                 <div class="card" id="ads-loyalty-card" style="margin-top:15px;">
-                    <h3>🎯 Programa de Fidelidad</h3>
+                    <h3 data-i18n="loyalty.title">
+                        🎯 Programa de Fidelidad
+                    </h3>
+                    
                     <div
-                    id="ads-last-goal"
-                    style="
-                        color:#32d583;
-                        font-weight:600;
-                        margin-bottom:8px;
-                    "
-                >
-                    ✔ Última meta: Ninguna
-                </div>
+                        id="ads-last-goal"
+                        style="
+                            color:#32d583;
+                            font-weight:600;
+                            margin-bottom:8px;
+                        "
+                        data-i18n="loyalty.lastGoal">
+                    
+                        ✔ Última meta: Ninguna
+                    
+                    </div>
+                    
                     <p>
-                        Anuncios vistos:
+                        <span data-i18n="loyalty.adsSeen">Anuncios vistos:</span>
                         <span id="ads-progress-count">0</span>
                     </p>
-                
+                    
                     <p>
-                        Próxima meta:
+                        <span data-i18n="loyalty.nextGoal">Próxima meta:</span>
                         <span id="ads-next-goal">25</span>
                     </p>
-                
+                    
                     <p>
-                        Recompensa:
+                        <span data-i18n="loyalty.reward">Recompensa:</span>
                         <span id="ads-next-reward">0.001 TRX</span>
                     </p>
-
+                    
                     <p>
-                        📈 Progreso:
+                        <span data-i18n="loyalty.progress">📈 Progreso:</span>
                         <span id="ads-progress-percent">0%</span>
                     </p>
                     
@@ -5429,17 +5445,6 @@ class="btn btn-secondary btn-block">
                     </div>
                 
                 </div>
-                
-                    <div class="stat-box">
-                        <h5>Nivel 3 (1%)</h5>
-                        <p id="level3-count">0</p>
-                        <small id="level3-earnings">0.00000000 TRX</small>
-                    </div>
-                
-                    <div class="stat-box">
-                        <h5>Total Ganado</h5>
-                        <p id="ref-total-earnings">0.00000000 TRX</p>
-                    </div>
                 
                 </div>
             </section>
@@ -7495,6 +7500,30 @@ const TRANSLATIONS = {
         "settings.avatarName": "Mi avatar",
         "settings.avatarDescription": "Personaliza la imagen que representa tu cuenta.",
 
+        // TAREAS Y RULETA
+"tasks.tab": "📋 Tareas",
+"roulette.tab": "🎯 Ruleta",
+
+"chest.title": "🎁 Cofre Diario",
+"chest.description": "Reclama una recompensa gratuita cada 24 horas.",
+"chest.statusLabel": "Estado:",
+"chest.nextOpening": "Próxima apertura:",
+
+"tasks.socialTitle": "📢 Tareas Sociales Disponibles",
+"tasks.socialDescription": "Completa los siguientes desafíos para añadir fondos extras.",
+
+"roulette.title": "🎯 Ruleta de la Fortuna",
+"roulette.description": "Gira y gana premios directos en TRX cada 1 hora.",
+"roulette.bonusSpins": "🎁 Giros Bonus:",
+"roulette.history": "🎁 Historial de Ruleta",
+
+"loyalty.title": "🎯 Programa de Fidelidad",
+"loyalty.lastGoal": "✔ Última meta: Ninguna",
+"loyalty.adsSeen": "Anuncios vistos:",
+"loyalty.nextGoal": "Próxima meta:",
+"loyalty.reward": "Recompensa:",
+"loyalty.progress": "📈 Progreso:",
+
         "settings.gamesSound": "🔊 Sonido de juegos",
         "settings.gamesDescription": "Volumen de ruleta, juegos, minería, recompensas y efectos.",
         "settings.generalVolume": "Volumen general",
@@ -7560,6 +7589,30 @@ const TRANSLATIONS = {
         "settings.avatar": "Profile and avatar",
         "settings.avatarName": "My avatar",
         "settings.avatarDescription": "Customize the image that represents your account.",
+
+        // TASKS AND ROULETTE
+"tasks.tab": "📋 Tasks",
+"roulette.tab": "🎯 Roulette",
+
+"chest.title": "🎁 Daily Chest",
+"chest.description": "Claim a free reward every 24 hours.",
+"chest.statusLabel": "Status:",
+"chest.nextOpening": "Next opening:",
+
+"tasks.socialTitle": "📢 Available Social Tasks",
+"tasks.socialDescription": "Complete the following challenges to earn extra funds.",
+
+"roulette.title": "🎯 Fortune Wheel",
+"roulette.description": "Spin and win direct TRX rewards every 1 hour.",
+"roulette.bonusSpins": "🎁 Bonus Spins:",
+"roulette.history": "🎁 Roulette History",
+
+"loyalty.title": "🎯 Loyalty Program",
+"loyalty.lastGoal": "✔ Last milestone: None",
+"loyalty.adsSeen": "Ads watched:",
+"loyalty.nextGoal": "Next milestone:",
+"loyalty.reward": "Reward:",
+"loyalty.progress": "📈 Progress:",
 
         "settings.gamesSound": "🔊 Game sounds",
         "settings.gamesDescription": "Volume for roulette, games, mining, rewards and effects.",

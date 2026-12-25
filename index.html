@@ -5012,13 +5012,16 @@ fill="url(#goldGradient)"/>
             <section id="tab-mines" class="tab-content">
                 <div class="card">
 
-                    <h3 id="games-title">🎮 Juegos</h3>
+                    <h3 id="games-title" data-i18n="games.title">
+                        🎮 Juegos
+                    </h3>
                     
                         <div id="games-menu">
 
                             <div class="battery-status">
 
-                                🔋 Baterías:
+                                <span data-i18n="games.batteries">🔋 Baterías:</span>
+                            
                                 <span id="menu-batteries">6/6</span>
                             
                             </div>
@@ -5040,7 +5043,9 @@ fill="url(#goldGradient)"/>
                             
                                     <div class="ads-header">
 
-                                        <h3>📺 Ver Anuncios</h3>
+                                        <h3 data-i18n="games.adsTitle">
+                                            📺 Ver Anuncios
+                                        </h3>
                                     
                                         <button
                                             id="btn-ticket-ad"
@@ -5052,9 +5057,9 @@ fill="url(#goldGradient)"/>
                                     
                                     </div>
                             
-                                    <p>
+                                    <p data-i18n="games.adsDescription">
                                         Mira anuncios y gana tickets.
-                                        </p>
+                                    </p>
                             
                                     <div class="games-action">
 
@@ -5167,20 +5172,22 @@ fill="url(#goldGradient)"/>
                        
                            <div class="games-card-content">
                        
-                               <h3>💣 Crypto Mines</h3>
-                       
-                               <p>
-                                   Encuentra casillas seguras,
-                                   multiplica recompensas
-                                   y evita las bombas.
-                               </p>
+                            <h3 data-i18n="games.minesTitle">
+                                💣 Crypto Mines
+                            </h3>
+                            
+                            <p data-i18n="games.minesDescription">
+                                Encuentra casillas seguras,
+                                multiplica recompensas
+                                y evita las bombas.
+                            </p>
                        
                                <div class="games-action"
                                style="align-items:center;">
                        
-                                   <span>
-                                       🎯 Juego estratégico
-                                   </span>
+                               <span data-i18n="games.strategy">
+                                🎯 Juego estratégico
+                            </span>
                        
                                    <button class="games-btn">
                        
@@ -5237,19 +5244,21 @@ fill="url(#goldGradient)"/>
                   
                       <div class="games-card-content">
                   
-                          <h3>💎 Treasure Hunt</h3>
-                  
-                          <p>
-                              Descubre cofres ocultos,
-                              encuentra tesoros y
-                              consigue recompensas.
-                          </p>
+                        <h3 data-i18n="games.treasureTitle">
+                            💎 Treasure Hunt
+                        </h3>
+                        
+                        <p data-i18n="games.treasureDescription">
+                            Descubre cofres ocultos,
+                            encuentra tesoros y
+                            consigue recompensas.
+                        </p>
                   
                           <div class="games-action">
                   
-                              <span>
-                                  🏆 Juego de exploración
-                              </span>
+                            <span data-i18n="games.exploration">
+                                🏆 Juego de exploración
+                            </span>
                   
                               <button class="games-btn">
                   
@@ -5269,16 +5278,32 @@ fill="url(#goldGradient)"/>
                     
                             <div class="battery-status">
 
-                            🔋 Baterías: <span id="mines-batteries">6/6</span>
-                        </div>
+                                <span data-i18n="games.batteries">🔋 Baterías:</span>
+                            
+                                <span id="mines-batteries">6/6</span>
+                            
+                            </div>
                         <div id="battery-countdown" class="battery-countdown">🔋 Energía completa</div>
                      
                     <div class="selectors">
                         <select id="mines-difficulty" class="form-control">
-                            <option value="easy">Fácil (3 Bombas)</option>
-                            <option value="medium">Medio (4 Bombas)</option>
-                            <option value="hard">Difícil (5 Bombas)</option>
-                            <option value="expert">Experto (7 Bombas)</option>
+
+                            <option value="easy" data-i18n="games.minesDifficultyEasy">
+                                Fácil (3 Bombas)
+                            </option>
+                        
+                            <option value="medium" data-i18n="games.minesDifficultyMedium">
+                                Medio (4 Bombas)
+                            </option>
+                        
+                            <option value="hard" data-i18n="games.minesDifficultyHard">
+                                Difícil (5 Bombas)
+                            </option>
+                        
+                            <option value="expert" data-i18n="games.minesDifficultyExpert">
+                                Experto (7 Bombas)
+                            </option>
+                        
                         </select>
                     </div>
                     <div class="game-buttons">
@@ -5315,38 +5340,35 @@ class="btn btn-secondary btn-block">
             <div id="game-treasure"
             style="display:none;">
        
-           <div class="battery-status">
-       
-               🔋 Baterías:
-               <span id="treasure-batteries">
-                   6/6
-               </span>
-       
-           </div>
+            <div class="battery-status">
+
+                <span data-i18n="games.batteries">🔋 Baterías:</span>
+            
+                <span id="treasure-batteries">6/6</span>
+            
+            </div>
        
            <div class="selectors">
        
-               <select
-                   id="treasure-difficulty"
-                   class="form-control">
-       
-                   <option value="easy">
-                       Fácil
-                   </option>
-       
-                   <option value="medium">
-                       Medio
-                   </option>
-       
-                   <option value="hard">
-                       Difícil
-                   </option>
-       
-                   <option value="expert">
-                       Experto
-                   </option>
-       
-               </select>
+            <select id="treasure-difficulty" class="form-control">
+
+                <option value="easy" data-i18n="games.difficultyEasy">
+                    Fácil
+                </option>
+            
+                <option value="medium" data-i18n="games.difficultyMedium">
+                    Medio
+                </option>
+            
+                <option value="hard" data-i18n="games.difficultyHard">
+                    Difícil
+                </option>
+            
+                <option value="expert" data-i18n="games.difficultyExpert">
+                    Experto
+                </option>
+            
+            </select>
        
            </div>
        
@@ -7524,6 +7546,33 @@ const TRANSLATIONS = {
 "loyalty.reward": "Recompensa:",
 "loyalty.progress": "📈 Progreso:",
 
+// JUEGOS
+"games.title": "🎮 Juegos",
+"games.batteries": "🔋 Baterías:",
+"games.energyFull": "🔋 Energía completa",
+
+"games.adsTitle": "📺 Ver Anuncios",
+"games.adsDescription": "Mira anuncios y gana tickets.",
+"games.tickets": "🎟 Tickets:",
+
+"games.minesTitle": "💣 Crypto Mines",
+"games.minesDescription": "Encuentra casillas seguras, multiplica recompensas y evita las bombas.",
+"games.strategy": "🎯 Juego estratégico",
+
+"games.treasureTitle": "💎 Treasure Hunt",
+"games.treasureDescription": "Descubre cofres ocultos, encuentra tesoros y consigue recompensas.",
+"games.exploration": "🏆 Juego de exploración",
+
+"games.difficultyEasy": "Fácil",
+"games.difficultyMedium": "Medio",
+"games.difficultyHard": "Difícil",
+"games.difficultyExpert": "Experto",
+
+"games.minesDifficultyEasy": "Fácil (3 Bombas)",
+"games.minesDifficultyMedium": "Medio (4 Bombas)",
+"games.minesDifficultyHard": "Difícil (5 Bombas)",
+"games.minesDifficultyExpert": "Experto (7 Bombas)",
+
         "settings.gamesSound": "🔊 Sonido de juegos",
         "settings.gamesDescription": "Volumen de ruleta, juegos, minería, recompensas y efectos.",
         "settings.generalVolume": "Volumen general",
@@ -7613,6 +7662,33 @@ const TRANSLATIONS = {
 "loyalty.nextGoal": "Next milestone:",
 "loyalty.reward": "Reward:",
 "loyalty.progress": "📈 Progress:",
+
+// GAMES
+"games.title": "🎮 Games",
+"games.batteries": "🔋 Batteries:",
+"games.energyFull": "🔋 Full energy",
+
+"games.adsTitle": "📺 Watch Ads",
+"games.adsDescription": "Watch ads and earn tickets.",
+"games.tickets": "🎟 Tickets:",
+
+"games.minesTitle": "💣 Crypto Mines",
+"games.minesDescription": "Find safe tiles, multiply your rewards, and avoid the bombs.",
+"games.strategy": "🎯 Strategy game",
+
+"games.treasureTitle": "💎 Treasure Hunt",
+"games.treasureDescription": "Discover hidden chests, find treasures, and earn rewards.",
+"games.exploration": "🏆 Exploration game",
+
+"games.difficultyEasy": "Easy",
+"games.difficultyMedium": "Medium",
+"games.difficultyHard": "Hard",
+"games.difficultyExpert": "Expert",
+
+"games.minesDifficultyEasy": "Easy (3 Mines)",
+"games.minesDifficultyMedium": "Medium (4 Mines)",
+"games.minesDifficultyHard": "Hard (5 Mines)",
+"games.minesDifficultyExpert": "Expert (7 Mines)",
 
         "settings.gamesSound": "🔊 Game sounds",
         "settings.gamesDescription": "Volume for roulette, games, mining, rewards and effects.",

@@ -5540,7 +5540,9 @@ class="btn btn-secondary btn-block">
                 
                 </div>
                     </div>
-                    <h3>Minero Cloud TRX</h3>
+                    <h3 data-i18n="mining.title">
+                        Minero Cloud TRX
+                    </h3>
                     <div id="mining-timer" class="timer-display">00:30:00</div>
                     <div
     id="mining-live-profit"
@@ -5559,14 +5561,23 @@ class="btn btn-secondary btn-block">
 
                     <div class="card" style="margin-top:15px;">
 
-                        <h3>🚀 Booster x2</h3>
-                    
-                        <p style="font-size:14px;">
+                        <h3 data-i18n="mining.boosterTitle">
+                            🚀 Booster x2
+                        </h3>
+                        
+                        <p
+                            style="font-size:14px;"
+                            data-i18n="mining.boosterDescription">
+                        
                             Duplica la recompensa de tu próxima minería.
+                        
                         </p>
-                    
+                        
                         <p>
-                            Boosters disponibles:
+                            <span data-i18n="mining.boostersAvailable">
+                                Boosters disponibles:
+                            </span>
+                        
                             <b id="mining-booster-count">0</b>
                         </p>
                     
@@ -5595,17 +5606,19 @@ class="btn btn-secondary btn-block">
                         <div class="power-title">
                 
                             <h3>
-                
-                                <span>MINERÍA</span>
-                
+                                <span data-i18n="mining.powerLabel">
+                                    MINERÍA
+                                </span>
+                            
                                 POWER
-                
                             </h3>
-                
-                            <span class="power-subtitle">
-                
+                            
+                            <span
+                                class="power-subtitle"
+                                data-i18n="mining.powerDescription">
+                            
                                 Minería de alto rendimiento
-                
+                            
                             </span>
                 
                         </div>
@@ -5613,29 +5626,34 @@ class="btn btn-secondary btn-block">
                     </div>
                 
                     <p>
-                        ⚡ Energía disponible:
+                        <span data-i18n="mining.energyAvailable">
+                            ⚡ Energía disponible:
+                        </span>
+                    
                         <b id="power-energy">0 / 10</b>
                     </p>
                 
                     <p>
 
                         <span class="power-status-label">
-                    
+
                             <svg
                                 class="power-status-icon"
                                 viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
-                    
+                        
                                 <rect x="3" y="12" width="4" height="9" rx="1.2"/>
                                 <rect x="10" y="7" width="4" height="14" rx="1.2"/>
                                 <rect x="17" y="3" width="4" height="18" rx="1.2"/>
-                    
+                        
                             </svg>
-                    
-                            Estado:
-                    
+                        
+                            <span data-i18n="mining.statusLabel">
+                                Estado:
+                            </span>
+                        
                         </span>
-                    
+                        
                         <span id="power-status">
                             Inactiva
                         </span>
@@ -5643,14 +5661,20 @@ class="btn btn-secondary btn-block">
                     </p>
                 
                     <p>
-                        ⏳ Tiempo restante:
+                        <span data-i18n="mining.timeRemaining">
+                            ⏳ Tiempo restante:
+                        </span>
+                    
                         <span id="power-timer">
                             00:00:00
                         </span>
                     </p>
-                
+                    
                     <p>
-                        🎁 Recompensa:
+                        <span data-i18n="mining.reward">
+                            🎁 Recompensa:
+                        </span>
+                    
                         <span id="power-reward">
                             0.000000 TRX
                         </span>
@@ -5693,10 +5717,24 @@ class="btn btn-secondary btn-block">
                     </div>
                     <form id="withdrawal-form">
                         <div class="form-group">
-                            <label>Método de Retiro</label>
+                            <label data-i18n="wallet.methodLabel">
+                                Método de Retiro
+                            </label>
+                            
                             <select id="withdraw-method" class="form-control">
-                                <option value="faucetpay">FaucetPay</option>
-                                <option value="tron_network">Red TRON Externa (TRC-20)</option>
+                            
+                                <option value="faucetpay">
+                                    FaucetPay
+                                </option>
+                            
+                                <option
+                                    value="tron_network"
+                                    data-i18n="wallet.methodTron">
+                            
+                                    Red TRON Externa (TRC-20)
+                            
+                                </option>
+                            
                             </select>
                         </div>
                         <div class="form-group">
@@ -5707,39 +5745,62 @@ class="btn btn-secondary btn-block">
                             <input type="text" id="withdraw-address" class="form-control" placeholder="Introduce datos destino" required>
                         </div>
                         <div class="form-group">
-                            <label>Cantidad (TRX)</label>
-                            <input type="number" id="withdraw-amount" class="form-control" step="0.000001" placeholder="introduce Cantidad" required>
-                        </div>
+                            <label data-i18n="wallet.amountLabel">
+                                Cantidad (TRX)
+                            </label>
+                            
+                            <input
+                                type="number"
+                                id="withdraw-amount"
+                                class="form-control"
+                                step="0.000001"
+                                data-i18n-placeholder="wallet.amountPlaceholder"
+                                placeholder="Introduce la cantidad"
+                                required>
+                                </div>
                         <button type="submit" class="btn btn-success btn-block">
                             Solicitar Retiro
                         </button>
                         </form>
                         
                         <p style="
-                            margin: 12px 5px 18px;
-                            text-align: center;
-                            color: #9aa4b8;
-                            font-size: 0.9rem;
-                            line-height: 1.5;
-                        ">
-                            ⏳ Los pagos se procesan de 1 minuto a 24 horas máximo.<br>
+                        margin: 12px 5px 18px;
+                        text-align: center;
+                        color: #9aa4b8;
+                        font-size: 0.9rem;
+                        line-height: 1.5;
+                    ">
+                    
+                        <span data-i18n="wallet.processingTime">
+                            ⏳ Los pagos se procesan de 1 minuto a 24 horas máximo.
+                        </span>
+                    
+                        <br>
+                    
+                        <span data-i18n="wallet.processingPleaseWait">
                             Por favor, sé paciente.
-                        </p>
+                        </span>
+                    
+                    </p>
                         
                         <div
                             id="faucetpay-referral-card"
                             class="card"
                         >
 
-<h3>🚀 ¿Aún no tienes una cuenta de FaucetPay?</h3>
-
-<p style="margin-top:10px; line-height:1.6;">
-
-Recibe tus retiros de TRX de forma rápida y segura.
-
-Crea tu cuenta gratuita en FaucetPay y comienza a cobrar tus recompensas en minutos.
-
-</p>
+                        <h3 data-i18n="wallet.faucetpayPromoTitle">
+                            🚀 ¿Aún no tienes una cuenta de FaucetPay?
+                        </h3>
+                        
+                        <p
+                            style="margin-top:10px; line-height:1.6;"
+                            data-i18n="wallet.faucetpayPromoDescription">
+                        
+                            Recibe tus retiros de TRX de forma rápida y segura.
+                            Crea tu cuenta gratuita en FaucetPay y comienza
+                            a cobrar tus recompensas en minutos.
+                        
+                        </p>
 
     <button
         class="btn btn-primary btn-block"
@@ -5753,18 +5814,22 @@ Crea tu cuenta gratuita en FaucetPay y comienza a cobrar tus recompensas en minu
 
 </div>
                     <div class="card">
-                        <h3>📜 Historial de Retiros</h3>
-                    
+                        <h3 data-i18n="wallet.historyTitle">
+                            📜 Historial de Retiros
+                        </h3>
+                        
                         <div
-                        id="withdraw-history"
-                        style="
-                            max-height:280px;
-                            overflow-y:auto;
-                            padding-right:8px;
-                        "
-                    >
-                        Cargando historial...
-                    </div>
+                            id="withdraw-history"
+                            style="
+                                max-height:280px;
+                                overflow-y:auto;
+                                padding-right:8px;
+                            "
+                            data-i18n="wallet.historyLoading">
+                        
+                            Cargando historial...
+                        
+                        </div>
                     </div>
                 </div>
             </section>
@@ -7627,7 +7692,52 @@ const TRANSLATIONS = {
 "wallet.nextWithdrawal": "⏳ Próximo Retiro",
 "wallet.availableStatus": "🟢 Disponible",
 "wallet.available": "Disponible",
-"wallet.waitingStatus": "🔴 En espera"
+"wallet.waitingStatus": "🔴 En espera",
+
+// MINERÍA
+"mining.title": "Minero Cloud TRX",
+"mining.boosterTitle": "🚀 Booster x2",
+"mining.boosterDescription": "Duplica la recompensa de tu próxima minería.",
+"mining.boostersAvailable": "Boosters disponibles:",
+"mining.powerLabel": "MINERÍA",
+"mining.powerDescription": "Minería de alto rendimiento",
+"mining.energyAvailable": "⚡ Energía disponible:",
+"mining.statusLabel": "Estado:",
+"mining.timeRemaining": "⏳ Tiempo restante:",
+"mining.reward": "🎁 Recompensa:",
+
+// BILLETERA
+"wallet.methodLabel": "Método de Retiro",
+"wallet.methodTron": "Red TRON Externa (TRC-20)",
+
+"wallet.faucetpayEmail": "Correo FaucetPay",
+"wallet.emailPlaceholder": "Ej: correo@ejemplo.com",
+
+"wallet.tronAddress": "Dirección TRC20",
+"wallet.tronAddressPlaceholder": "Ej: TJvrd1iDP...",
+
+"wallet.amountLabel": "Cantidad (TRX)",
+"wallet.amountPlaceholder": "Introduce la cantidad",
+
+"wallet.processingTime": "⏳ Los pagos se procesan de 1 minuto a 24 horas máximo.",
+"wallet.processingPleaseWait": "Por favor, sé paciente.",
+
+"wallet.faucetpayPromoTitle": "🚀 ¿Aún no tienes una cuenta de FaucetPay?",
+"wallet.faucetpayPromoDescription": "Recibe tus retiros de TRX de forma rápida y segura. Crea tu cuenta gratuita en FaucetPay y comienza a cobrar tus recompensas en minutos.",
+
+"wallet.historyTitle": "📜 Historial de Retiros",
+"wallet.historyLoading": "Cargando historial...",
+"wallet.historyError": "Error cargando historial.",
+"wallet.historyEmpty": "Aún no tienes retiros.",
+
+"wallet.date": "📅 Fecha:",
+"wallet.method": "🏦 Método:",
+"wallet.destination": "📍 Destino:",
+"wallet.amount": "💸 Monto:",
+"wallet.status": "Estado:",
+"wallet.pending": "🟡 Pendiente",
+"wallet.completed": "🟢 Completado",
+"wallet.rejected": "🔴 Rechazado"
 
     },
 
@@ -7744,7 +7854,52 @@ const TRANSLATIONS = {
 "wallet.nextWithdrawal": "⏳ Next Withdrawal",
 "wallet.availableStatus": "🟢 Available",
 "wallet.available": "Available",
-"wallet.waitingStatus": "🔴 Waiting"
+"wallet.waitingStatus": "🔴 Waiting",
+
+// MINING
+"mining.title": "Cloud TRX Miner",
+"mining.boosterTitle": "🚀 Booster x2",
+"mining.boosterDescription": "Double the reward of your next mining cycle.",
+"mining.boostersAvailable": "Available boosters:",
+"mining.powerLabel": "MINING",
+"mining.powerDescription": "High-performance mining",
+"mining.energyAvailable": "⚡ Available energy:",
+"mining.statusLabel": "Status:",
+"mining.timeRemaining": "⏳ Time remaining:",
+"mining.reward": "🎁 Reward:",
+
+// WALLET
+"wallet.methodLabel": "Withdrawal Method",
+"wallet.methodTron": "External TRON Network (TRC-20)",
+
+"wallet.faucetpayEmail": "FaucetPay Email",
+"wallet.emailPlaceholder": "E.g. email@example.com",
+
+"wallet.tronAddress": "TRC20 Address",
+"wallet.tronAddressPlaceholder": "E.g. TJvrd1iDP...",
+
+"wallet.amountLabel": "Amount (TRX)",
+"wallet.amountPlaceholder": "Enter amount",
+
+"wallet.processingTime": "⏳ Payments are processed within 1 minute to 24 hours.",
+"wallet.processingPleaseWait": "Please be patient.",
+
+"wallet.faucetpayPromoTitle": "🚀 Don't have a FaucetPay account yet?",
+"wallet.faucetpayPromoDescription": "Receive your TRX withdrawals quickly and securely. Create your free FaucetPay account and start collecting your rewards in minutes.",
+
+"wallet.historyTitle": "📜 Withdrawal History",
+"wallet.historyLoading": "Loading history...",
+"wallet.historyError": "Error loading history.",
+"wallet.historyEmpty": "You don't have any withdrawals yet.",
+
+"wallet.date": "📅 Date:",
+"wallet.method": "🏦 Method:",
+"wallet.destination": "📍 Destination:",
+"wallet.amount": "💸 Amount:",
+"wallet.status": "Status:",
+"wallet.pending": "🟡 Pending",
+"wallet.completed": "🟢 Completed",
+"wallet.rejected": "🔴 Rejected"
 
     }
 
@@ -7885,6 +8040,10 @@ if (languageSelect) {
 
             applyLanguage();
 
+            document.dispatchEvent(
+    new Event("app-language-changed")
+);
+
             updateNotificationSoundButton();
 
         }
@@ -7894,8 +8053,13 @@ if (languageSelect) {
 
 
 // Aplicar idioma guardado al iniciar
-
 applyLanguage();
+
+document.dispatchEvent(
+    new Event("app-language-changed")
+);
+
+loadWithdrawHistory();
 
 
 /* =====================================================
@@ -10960,7 +11124,7 @@ if (error) {
     console.error(error);
 
     container.innerHTML =
-    "Error cargando historial.";
+    t("wallet.historyError");
 
     return;
 }
@@ -10968,7 +11132,7 @@ if (error) {
 if (!data || data.length === 0) {
 
     container.innerHTML =
-    "Aún no has girado la ruleta.";
+    t("wallet.historyEmpty");
 
     return;
 }
@@ -11058,48 +11222,49 @@ container.innerHTML =
 
 <div class="card">
 
-<b>📅 Fecha:</b>
-${new Date(w.created_at)
-.toLocaleString("es-ES")}
+<b>${t("wallet.date")}</b>
+${new Date(w.created_at).toLocaleString(
+    currentLanguage === "en" ? "en-US" : "es-ES"
+)}
 <br>
 
-<b>🏦 Método:</b>
+<b>${t("wallet.method")}</b>
 ${w.method === "faucetpay"
-? "🟢 FaucetPay"
-: "🔵 TRC20"}
+    ? "🟢 FaucetPay"
+    : "🔵 TRC20"}
 <br>
 
-<b>📍 Destino:</b>
+<b>${t("wallet.destination")}</b>
 ${w.address}
 <br>
 
-<b>💸 Monto:</b>
+<b>${t("wallet.amount")}</b>
 ${w.amount} TRX
 <br>
 
-<b>Estado:</b>
+<b>${t("wallet.status")}</b>
 
 <span style="
-font-weight:bold;
-color:
-${w.status === "pending"
-? "#f6a609"
-: w.status === "completed"
-? "#00d084"
-: "#ff4d4f"};
+    font-weight:bold;
+    color:
+    ${w.status === "pending"
+        ? "#f6a609"
+        : w.status === "completed"
+        ? "#00d084"
+        : "#ff4d4f"};
 ">
 
 ${w.status === "pending"
-? "🟡 Pending"
-: ""}
+    ? t("wallet.pending")
+    : ""}
 
 ${w.status === "completed"
-? "🟢 Completed"
-: ""}
+    ? t("wallet.completed")
+    : ""}
 
 ${w.status === "rejected"
-? "🔴 Rejected"
-: ""}
+    ? t("wallet.rejected")
+    : ""}
 
 </span>
 
@@ -14435,49 +14600,52 @@ const withdrawAddress =
 const withdrawAddressLabel =
     newForm.querySelector("#withdraw-address-label");
 
-function updateWithdrawUI() {
+    function updateWithdrawUI() {
 
-    const faucetpayReferralCard =
-    document.getElementById(
-        "faucetpay-referral-card"
-    );
+const faucetpayReferralCard =
+    document.getElementById("faucetpay-referral-card");
 
-    if (withdrawMethod.value === "faucetpay") {
+if (withdrawMethod.value === "faucetpay") {
 
-        withdrawAddressLabel.innerText =
-    "Correo FaucetPay";
+    withdrawAddressLabel.dataset.i18n =
+        "wallet.faucetpayEmail";
 
-withdrawAddress.placeholder =
-    "Ej: correo@ejemplo.com";
+    withdrawAddress.dataset.i18nPlaceholder =
+        "wallet.emailPlaceholder";
 
     if (faucetpayReferralCard) {
+        faucetpayReferralCard.style.display = "block";
+    }
 
-faucetpayReferralCard.style.display =
-    "block";
+} else {
+
+    withdrawAddressLabel.dataset.i18n =
+        "wallet.tronAddress";
+
+    withdrawAddress.dataset.i18nPlaceholder =
+        "wallet.tronAddressPlaceholder";
+
+    if (faucetpayReferralCard) {
+        faucetpayReferralCard.style.display = "none";
+    }
 
 }
 
+withdrawAddressLabel.textContent =
+    t(withdrawAddressLabel.dataset.i18n);
 
-    } else {
-
-        withdrawAddressLabel.innerText =
-            "Dirección TRC20";
-
-        withdrawAddress.placeholder =
-            "Ej: TJvrd1iDP...";
-
-
-        if (faucetpayReferralCard) {
-
-faucetpayReferralCard.style.display = 
-    "none";
-     }
-  }
+withdrawAddress.placeholder =
+    t(withdrawAddress.dataset.i18nPlaceholder);
 
 }
 
 withdrawMethod.addEventListener(
     "change",
+    updateWithdrawUI
+);
+
+document.addEventListener(
+    "app-language-changed",
     updateWithdrawUI
 );
 

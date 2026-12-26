@@ -10165,146 +10165,151 @@ if (boosterCounter) {
            
         function updateWheelTimer() {
 
-const timerEl =
-    document.getElementById("wheel-timer");
+    const timerEl =
+        document.getElementById("wheel-timer");
 
-const spinButton =
-    document.getElementById("btn-spin");
+    const spinButton =
+        document.getElementById("btn-spin");
 
-if (!timerEl) return;
+    if (!timerEl) return;
 
-const bonusSpins =
-    Number(AppState.user?.bonus_spins || 0);
+    const bonusSpins =
+        Number(AppState.user?.bonus_spins || 0);
 
-const hasBonusSpin =
-    bonusSpins > 0;
+    const hasBonusSpin =
+        bonusSpins > 0;
 
-const lastSpinAt =
-    AppState.user?.last_spin_at;
+    const lastSpinAt =
+        AppState.user?.last_spin_at;
 
 
-// ==================================================
-// 1. SI TIENE GIROS BONUS, PUEDE GIRAR SIN ESPERAR
-// ==================================================
+    // ==================================================
+    // 1. SI TIENE GIROS BONUS, PUEDE GIRAR SIN ESPERAR
+    // ==================================================
 
-if (!lastSpinAt) {
+    if (!lastSpinAt) {
 
-    timerEl.innerText = "✅ Disponible";
+        timerEl.innerText = "✅ Disponible";
+
+        if (spinButton) {
+            spinButton.disabled = false;
+            spinButton.innerText = hasBonusSpin
+                ? "🎁 GIRAR CON BONUS"
+                : "GIRAR POR 1 ANUNCIO";
+        }
+
+        return;
+    }
+
+
+    // ==================================================
+    // 2. CALCULAR TIEMPO RESTANTE
+    // ==================================================
+
+    const lastSpin =
+        new Date(lastSpinAt).getTime();
+
+    if (!Number.isFinite(lastSpin)) {
+
+        console.error(
+            "Fecha del último giro inválida:",
+            lastSpinAt
+        );
+
+        if (spinButton) {
+            spinButton.disabled = !hasBonusSpin;
+        }
+
+        return;
+    }
+
+    const nextSpin =
+        lastSpin + (60 * 60 * 1000);
+
+    const remaining =
+        nextSpin - Date.now();
+
+
+    // ==================================================
+    // 3. TIEMPO FINALIZADO
+    // ==================================================
+
+    if (remaining <= 0) {
+
+        timerEl.innerText = "✅ Disponible";
+
+        if (spinButton) {
+
+            spinButton.disabled = false;
+
+            spinButton.innerText = hasBonusSpin
+                ? "🎁 GIRAR CON BONUS"
+                : "GIRAR POR 1 ANUNCIO";
+
+        }
+
+        return;
+    }
+
+
+    // ==================================================
+    // 4. MOSTRAR CRONÓMETRO
+    // ==================================================
+
+    const hours =
+        Math.floor(remaining / 3600000);
+
+    const minutes =
+        Math.floor(
+            (remaining % 3600000) / 60000
+        );
+
+    const seconds =
+        Math.floor(
+            (remaining % 60000) / 1000
+        );
+
+    timerEl.innerText =
+        `⏳ ${hours.toString().padStart(2, "0")}:` +
+        `${minutes.toString().padStart(2, "0")}:` +
+        `${seconds.toString().padStart(2, "0")}`;
+
+
+    // ==================================================
+    // 5. CONTROLAR BOTÓN SEGÚN EL TIPO DE GIRO
+    // ==================================================
 
     if (spinButton) {
-        spinButton.disabled = false;
-        spinButton.innerText = hasBonusSpin
-            ? "🎁 GIRAR CON BONUS"
-            : "GIRAR POR 1 ANUNCIO";
-    }
 
-    return;
-}
+        if (hasBonusSpin) {
 
+            // Los giros bonus no necesitan esperar 60 minutos.
 
-// ==================================================
-// 2. CALCULAR TIEMPO RESTANTE
-// ==================================================
+            spinButton.disabled = false;
 
-const lastSpin =
-    new Date(lastSpinAt).getTime();
+            spinButton.innerText =
+                "🎁 GIRAR CON BONUS";
 
-if (!Number.isFinite(lastSpin)) {
+        } else {
 
-    console.error(
-        "Fecha del último giro inválida:",
-        lastSpinAt
-    );
+            // Sin giros bonus, debe esperar hasta que
+            // termine el cronómetro.
 
-    if (spinButton) {
-        spinButton.disabled = !hasBonusSpin;
-    }
+            spinButton.disabled = true;
 
-    return;
-}
+            spinButton.innerText =
+                "GIRAR POR 1 ANUNCIO";
 
-const nextSpin =
-    lastSpin + (60 * 60 * 1000);
-
-const remaining =
-    nextSpin - Date.now();
-
-
-// ==================================================
-// 3. TIEMPO FINALIZADO
-// ==================================================
-
-if (remaining <= 0) {
-
-    timerEl.innerText = "✅ Disponible";
-
-    if (spinButton) {
-
-        spinButton.disabled = false;
-
-        spinButton.innerText = hasBonusSpin
-            ? "🎁 GIRAR CON BONUS"
-            : "GIRAR POR 1 ANUNCIO";
+        }
 
     }
 
-    return;
-}
+    updateBatteryDisplay();
+            updateAdsProgress();
+            updateTicketDisplay();
+            updateDailyChestTimer();
+        }
 
-
-// ==================================================
-// 4. MOSTRAR CRONÓMETRO
-// ==================================================
-
-const hours =
-    Math.floor(remaining / 3600000);
-
-const minutes =
-    Math.floor(
-        (remaining % 3600000) / 60000
-    );
-
-const seconds =
-    Math.floor(
-        (remaining % 60000) / 1000
-    );
-
-timerEl.innerText =
-    `⏳ ${hours.toString().padStart(2, "0")}:` +
-    `${minutes.toString().padStart(2, "0")}:` +
-    `${seconds.toString().padStart(2, "0")}`;
-
-
-// ==================================================
-// 5. CONTROLAR BOTÓN SEGÚN EL TIPO DE GIRO
-// ==================================================
-
-if (spinButton) {
-
-    if (hasBonusSpin) {
-
-        // Los giros bonus no necesitan esperar 60 minutos.
-
-        spinButton.disabled = false;
-
-        spinButton.innerText =
-            "🎁 GIRAR CON BONUS";
-
-    } else {
-
-        // Sin giros bonus, debe esperar hasta que
-        // termine el cronómetro.
-
-        spinButton.disabled = true;
-
-        spinButton.innerText =
-            "GIRAR POR 1 ANUNCIO";
-
-    }
-
-}
-
-}
 
 async function updateWithdrawTimer() {
 

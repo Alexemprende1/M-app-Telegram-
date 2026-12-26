@@ -4878,50 +4878,315 @@ fill="url(#goldGradient)"/>
                         </svg>
                         <div id="wheel" class="wheel-element">
                             <svg class="wheel-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+
                                 <defs>
+                            
                                     <linearGradient id="segDark" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#1a2235"/>
                                         <stop offset="100%" stop-color="#0f1623"/>
                                     </linearGradient>
+                            
                                     <linearGradient id="segLight" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#243049"/>
                                         <stop offset="100%" stop-color="#1a2235"/>
                                     </linearGradient>
+                            
                                     <linearGradient id="segGold" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#3d2e10"/>
                                         <stop offset="100%" stop-color="#2a1f08"/>
                                     </linearGradient>
+                            
                                     <linearGradient id="segGreen" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#0d3d32"/>
                                         <stop offset="100%" stop-color="#082820"/>
                                     </linearGradient>
+                            
                                     <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#ffd54f"/>
                                         <stop offset="50%" stop-color="#f6a609"/>
                                         <stop offset="100%" stop-color="#c47f00"/>
                                     </linearGradient>
+                            
                                     <radialGradient id="hubGrad" cx="50%" cy="50%" r="50%">
                                         <stop offset="0%" stop-color="#2a3347"/>
                                         <stop offset="100%" stop-color="#0b0e14"/>
                                     </radialGradient>
+                            
                                 </defs>
-                                <circle cx="100" cy="100" r="98" fill="none" stroke="url(#ringGrad)" stroke-width="5"/>
-                                <path d="M100 100 L100 8 A92 92 0 0 1 179.7 54 Z" fill="url(#segDark)" stroke="#2c374e" stroke-width="0.5"/>
-                                <path d="M100 100 L179.7 54 A92 92 0 0 1 179.7 146 Z" fill="url(#segLight)" stroke="#2c374e" stroke-width="0.5"/>
-                                <path d="M100 100 L179.7 146 A92 92 0 0 1 100 192 Z" fill="url(#segDark)" stroke="#2c374e" stroke-width="0.5"/>
-                                <path d="M100 100 L100 192 A92 92 0 0 1 20.3 146 Z" fill="url(#segGold)" stroke="#f6a609" stroke-width="0.5"/>
-                                <path d="M100 100 L20.3 146 A92 92 0 0 1 20.3 54 Z" fill="url(#segGreen)" stroke="#02c39a" stroke-width="0.5"/>
-                                <path d="M100 100 L20.3 54 A92 92 0 0 1 100 8 Z" fill="url(#segLight)" stroke="#2c374e" stroke-width="0.5"/>
-                                <text x="100" y="38" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold" font-family="sans-serif">0.0005 TRX</text>
-                                <text x="155" y="72" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold" font-family="sans-serif">0.0007 TRX</text>
-                                <text x="155" y="138" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold" font-family="sans-serif">0.002 TRX</text>
-                                <text x="100" y="172" text-anchor="middle" fill="#f6a609" font-size="9" font-weight="bold" font-family="sans-serif">0.01 TRX</text>
-                                <text x="45" y="138" text-anchor="middle" fill="#02c39a" font-size="9" font-weight="bold" font-family="sans-serif">5.0 TRX</text>
-                                <text x="45" y="72" text-anchor="middle" fill="#ffd54f" font-size="9" font-weight="bold" font-family="sans-serif">10 TRX</text>
-                                <circle cx="100" cy="100" r="22" fill="url(#hubGrad)" stroke="url(#ringGrad)" stroke-width="3"/>
-                                <text x="100" y="97" text-anchor="middle" fill="#f6a609" font-size="8" font-weight="bold" font-family="sans-serif">TRX</text>
-                                <text x="100" y="108" text-anchor="middle" fill="#8491a5" font-size="6" font-family="sans-serif">SPIN</text>
-                                <circle cx="100" cy="100" r="98" fill="none" stroke="rgba(246,166,9,0.15)" stroke-width="1"/>
+                            
+                            
+                                <!-- BORDE EXTERIOR -->
+                            
+                                <circle
+                                    cx="100"
+                                    cy="100"
+                                    r="98"
+                                    fill="none"
+                                    stroke="url(#ringGrad)"
+                                    stroke-width="5"
+                                />
+                            
+                            
+                                <!-- SECTOR 1: 0.0005 TRX -->
+                            
+                                <path
+                                    d="M100 100 L100 8 A92 92 0 0 1 165.053 34.947 Z"
+                                    fill="url(#segDark)"
+                                    stroke="#2c374e"
+                                    stroke-width="0.7"
+                                />
+                            
+                            
+                                <!-- SECTOR 2: 0.0007 TRX -->
+                            
+                                <path
+                                    d="M100 100 L165.053 34.947 A92 92 0 0 1 192 100 Z"
+                                    fill="url(#segLight)"
+                                    stroke="#2c374e"
+                                    stroke-width="0.7"
+                                />
+                            
+                            
+                                <!-- SECTOR 3: 0.002 TRX -->
+                            
+                                <path
+                                    d="M100 100 L192 100 A92 92 0 0 1 165.053 165.053 Z"
+                                    fill="url(#segDark)"
+                                    stroke="#2c374e"
+                                    stroke-width="0.7"
+                                />
+                            
+                            
+                                <!-- SECTOR 4: 0.01 TRX -->
+                            
+                                <path
+                                    d="M100 100 L165.053 165.053 A92 92 0 0 1 100 192 Z"
+                                    fill="url(#segGold)"
+                                    stroke="#f6a609"
+                                    stroke-width="0.7"
+                                />
+                            
+                            
+                                <!-- SECTOR 5: 5 TRX -->
+                            
+                                <path
+                                    d="M100 100 L100 192 A92 92 0 0 1 34.947 165.053 Z"
+                                    fill="url(#segGreen)"
+                                    stroke="#02c39a"
+                                    stroke-width="0.7"
+                                />
+                            
+                            
+                                <!-- SECTOR 6: 1 MINER ENERGY -->
+                            
+                                <path
+                                    d="M100 100 L34.947 165.053 A92 92 0 0 1 8 100 Z"
+                                    fill="url(#segGold)"
+                                    stroke="#f6a609"
+                                    stroke-width="0.7"
+                                />
+                            
+                            
+                                <!-- SECTOR 7: 1 GIRO BONUS -->
+                            
+                                <path
+                                    d="M100 100 L8 100 A92 92 0 0 1 34.947 34.947 Z"
+                                    fill="url(#segLight)"
+                                    stroke="#2c374e"
+                                    stroke-width="0.7"
+                                />
+                            
+                            
+                                <!-- SECTOR 8: 3 GIROS BONUS -->
+                            
+                                <path
+                                    d="M100 100 L34.947 34.947 A92 92 0 0 1 100 8 Z"
+                                    fill="url(#segGreen)"
+                                    stroke="#02c39a"
+                                    stroke-width="0.7"
+                                />
+                            
+                            
+                                <!-- TEXTOS DE PREMIOS -->
+                            
+                            
+                                <!-- 0.0005 TRX -->
+                            
+                                <text
+                                    x="122"
+                                    y="45"
+                                    text-anchor="middle"
+                                    fill="#fff"
+                                    font-size="6.5"
+                                    font-weight="bold"
+                                    font-family="sans-serif"
+                                >
+                                    <tspan x="122">0.0005</tspan>
+                                    <tspan x="122" dy="8">TRX</tspan>
+                                </text>
+                            
+                            
+                                <!-- 0.0007 TRX -->
+                            
+                                <text
+                                    x="154"
+                                    y="76"
+                                    text-anchor="middle"
+                                    fill="#fff"
+                                    font-size="6.5"
+                                    font-weight="bold"
+                                    font-family="sans-serif"
+                                >
+                                    <tspan x="154">0.0007</tspan>
+                                    <tspan x="154" dy="8">TRX</tspan>
+                                </text>
+                            
+                            
+                                <!-- 0.002 TRX -->
+                            
+                                <text
+                                    x="154"
+                                    y="120"
+                                    text-anchor="middle"
+                                    fill="#fff"
+                                    font-size="6.5"
+                                    font-weight="bold"
+                                    font-family="sans-serif"
+                                >
+                                    <tspan x="154">0.002</tspan>
+                                    <tspan x="154" dy="8">TRX</tspan>
+                                </text>
+                            
+                            
+                                <!-- 0.01 TRX -->
+                            
+                                <text
+                                    x="122"
+                                    y="153"
+                                    text-anchor="middle"
+                                    fill="#ffd54f"
+                                    font-size="7"
+                                    font-weight="bold"
+                                    font-family="sans-serif"
+                                >
+                                    <tspan x="122">0.01</tspan>
+                                    <tspan x="122" dy="8">TRX</tspan>
+                                </text>
+                            
+                            
+                                <!-- 5 TRX -->
+                            
+                                <text
+                                    x="78"
+                                    y="153"
+                                    text-anchor="middle"
+                                    fill="#02c39a"
+                                    font-size="7"
+                                    font-weight="bold"
+                                    font-family="sans-serif"
+                                >
+                                    <tspan x="78">5.0</tspan>
+                                    <tspan x="78" dy="8">TRX</tspan>
+                                </text>
+                            
+                            
+                                <!-- 1 MINER ENERGY -->
+                            
+                                <text
+                                    x="46"
+                                    y="117"
+                                    text-anchor="middle"
+                                    fill="#ffd54f"
+                                    font-size="6.2"
+                                    font-weight="bold"
+                                    font-family="sans-serif"
+                                >
+                                    <tspan x="46">1</tspan>
+                                    <tspan x="46" dy="8">MINER</tspan>
+                                    <tspan x="46" dy="8">ENERGY</tspan>
+                                </text>
+                            
+                            
+                                <!-- 1 GIRO BONUS -->
+                            
+                                <text
+                                    x="46"
+                                    y="74"
+                                    text-anchor="middle"
+                                    fill="#fff"
+                                    font-size="6.2"
+                                    font-weight="bold"
+                                    font-family="sans-serif"
+                                >
+                                    <tspan x="46">+1</tspan>
+                                    <tspan x="46" dy="8">BONUS</tspan>
+                                    <tspan x="46" dy="8">SPIN</tspan>
+                                </text>
+                            
+                            
+                                <!-- 3 GIROS BONUS -->
+                            
+                                <text
+                                    x="78"
+                                    y="44"
+                                    text-anchor="middle"
+                                    fill="#02c39a"
+                                    font-size="6.2"
+                                    font-weight="bold"
+                                    font-family="sans-serif"
+                                >
+                                    <tspan x="78">+3</tspan>
+                                    <tspan x="78" dy="8">BONUS</tspan>
+                                    <tspan x="78" dy="8">SPINS</tspan>
+                                </text>
+                            
+                            
+                                <!-- CENTRO DE LA RULETA -->
+                            
+                                <circle
+                                    cx="100"
+                                    cy="100"
+                                    r="22"
+                                    fill="url(#hubGrad)"
+                                    stroke="url(#ringGrad)"
+                                    stroke-width="3"
+                                />
+                            
+                                <text
+                                    x="100"
+                                    y="97"
+                                    text-anchor="middle"
+                                    fill="#f6a609"
+                                    font-size="8"
+                                    font-weight="bold"
+                                    font-family="sans-serif"
+                                >
+                                    TRX
+                                </text>
+                            
+                                <text
+                                    x="100"
+                                    y="108"
+                                    text-anchor="middle"
+                                    fill="#8491a5"
+                                    font-size="6"
+                                    font-family="sans-serif"
+                                >
+                                    SPIN
+                                </text>
+                            
+                            
+                                <!-- BRILLO EXTERIOR -->
+                            
+                                <circle
+                                    cx="100"
+                                    cy="100"
+                                    r="98"
+                                    fill="none"
+                                    stroke="rgba(246,166,9,0.15)"
+                                    stroke-width="1"
+                                />
+                            
                             </svg>
                         </div>
                     </div>
@@ -6202,10 +6467,22 @@ try{
 
     }
 
-    if(!data?.success)
-        return;
+    if (!data?.success)
+    return;
 
-    updatePowerMiningUI(data);
+// Sincronizar energía en el estado del usuario
+if (
+    AppState.user &&
+    data.miner_energy !== undefined &&
+    data.miner_energy !== null
+) {
+
+    AppState.user.miner_energy =
+        Number(data.miner_energy);
+
+}
+
+updatePowerMiningUI(data);
 
 }
 
@@ -6596,7 +6873,9 @@ if(button)
 
 });
 
-}    // =================================================================
+}   
+
+// =================================================================
         // FUNCIÓN DE SINCRONIZACIÓN CORREGIDA - APPSATE.USER REPARADO
         // =================================================================
         async function syncUserSession() {
@@ -6869,6 +7148,7 @@ bonus_tickets: parseInt(rawRecord.bonus_tickets || 0),
 tickets_today: parseInt(rawRecord.tickets_today || 0),
 
 bonus_spins: parseInt(rawRecord.bonus_spins || 0),
+miner_energy: parseInt(rawRecord.miner_energy ?? 0, 10),
 
 mining_booster_x2:
 parseInt(
@@ -11363,6 +11643,118 @@ ${w.status === "rejected"
 
 }
 
+// ============================================================
+// SINCRONIZACIÓN LIGERA DESPUÉS DE UN GIRO DE RULETA
+// No cierra partidas ni reinicia otros procesos.
+// ============================================================
+
+async function refreshWheelUserState() {
+
+if (!AppState.user?.telegram_id) {
+    throw new Error("Usuario no identificado.");
+}
+
+const { data, error } =
+    await supabaseClient.functions.invoke(
+        "user-actions",
+        {
+            body: {
+                initData: getTelegramInitData(),
+
+                action: "init_user_tma",
+
+                params: {
+                    p_username:
+                        AppState.user.username || "sin_username",
+
+                    p_first_name:
+                        AppState.user.first_name || "Usuario Telegram",
+
+                    p_referrer_id:
+                        AppState.user.referrer_id ?? null
+                }
+            }
+        }
+    );
+
+if (error) {
+    console.error(
+        "Error sincronizando usuario después del giro:",
+        error
+    );
+
+    throw error;
+}
+
+const rawRecord =
+    Array.isArray(data) ? data[0] : data;
+
+if (!rawRecord) {
+    throw new Error(
+        "No se recibieron los datos actualizados del usuario."
+    );
+}
+
+// Actualizar saldo y recompensas
+
+AppState.user.balance_trx =
+    Number(rawRecord.balance_trx ?? 0);
+
+AppState.user.bonus_spins =
+    parseInt(rawRecord.bonus_spins ?? 0, 10);
+
+AppState.user.miner_energy =
+    parseInt(rawRecord.miner_energy ?? 0, 10);
+
+AppState.user.total_spins =
+    parseInt(rawRecord.total_spins ?? 0, 10);
+
+AppState.user.last_spin_at =
+    rawRecord.last_spin_at ?? null;
+
+
+// Actualizar indicadores de fidelidad
+
+const milestones = [
+    10, 25, 50, 100, 250, 500, 1000, 1500
+];
+
+milestones.forEach(spins => {
+
+    const key = `bonus_ads_${spins}_claimed`;
+
+    AppState.user[key] =
+        rawRecord[key] ?? false;
+
+});
+
+
+// Actualizar interfaz
+
+refreshProfileData();
+
+updateWheelTimer();
+
+// Obtener energía y estado actual de minería Power
+
+await loadPowerMiningStatus();
+
+// Actualizar historial de premios
+
+await loadWheelHistory();
+
+console.log(
+    "✅ Estado de ruleta sincronizado:",
+    {
+        balance_trx: AppState.user.balance_trx,
+        bonus_spins: AppState.user.bonus_spins,
+        miner_energy: AppState.user.miner_energy,
+        total_spins: AppState.user.total_spins
+    }
+);
+
+return true;
+}
 
  // WHEEL OF FORTUNE
 
@@ -12573,72 +12965,216 @@ btnSpin.disabled = false;
 return;
 }
 
-                const rewardAmount = parseFloat(data.reward);
-const bonusReward = parseFloat(data.bonus_reward || 0);
-const bonusMessage = data.bonus_message || "";
+               // =====================================================
+// IDENTIFICAR PREMIO RECIBIDO
+// =====================================================
 
-                const segmentsValues = [0.0005, 0.0007, 0.002, 0.01, 5.0, 10.0];
-                const segmentIndex = segmentsValues.findIndex(
-    value => Math.abs(value - rewardAmount) < 0.00000001
-);
+const rewardType =
+    data.reward_type || "trx";
 
-                if(segmentIndex === -1) {
+const rewardAmount =
+    Number(data.reward || 0);
 
-                    await syncUserSession();
-                    refreshProfileData();
+const rewardQuantity =
+    Number(data.reward_quantity || 0);
 
-AppState.user.last_spin_at = new Date().toISOString();
+const bonusReward =
+    Number(data.bonus_reward || 0);
 
-updateWheelTimer();
+const bonusMessage =
+    data.bonus_message || "";
 
-refreshProfileData();
 
-alert(`Premio recibido: ${rewardAmount} TRX`);
+// =====================================================
+// IDENTIFICAR SECTOR CORRESPONDIENTE
+// =====================================================
 
-isSpinning = false;
+let segmentIndex = -1;
 
-btnSpin.disabled = true;
+if (rewardType === "trx") {
 
-return;
-}
+    const segmentsValues = [
+        0.0005,
+        0.0007,
+        0.002,
+        0.01,
+        5.0
+    ];
 
-                const degreesPerSegment = 60;
-                const targetAngle = 360 - (segmentIndex * degreesPerSegment) - 30; 
-                const totalTurns = 5; 
-                const finalRotation = (totalTurns * 360) + targetAngle;
-
-                AudioManager.play("sound-wheel-spin");
-
-                wheel.style.transform = `rotate(${finalRotation}deg)`;
-
-                setTimeout(async () => {
-
-                    AudioManager.stop("sound-wheel-spin");
-
-                    AudioManager.play("sound-win");
-
-                    AppState.user.last_spin_at = new Date().toISOString();
-updateWheelTimer();
-alert(`🎯 ¡Felicidades! Ganaste ${rewardAmount.toFixed(8)} TRX directos.`);
-
-if (bonusReward > 0) {
-
-    AudioManager.play("sound-win");
-
-    alert(
-        `${bonusMessage}\n\n` +
-        `🎁 Bono Fidelidad: ${bonusReward.toFixed(8)} TRX`
+    segmentIndex = segmentsValues.findIndex(
+        value =>
+            Math.abs(value - rewardAmount) < 0.00000001
     );
 
 }
 
-await syncUserSession();
+else if (
+    rewardType === "miner_energy" &&
+    rewardQuantity === 1
+) {
 
-refreshProfileData();
-                    wheel.style.transform = `rotate(${targetAngle}deg)`;
-                    isSpinning = false;
-                    btnSpin.disabled = false;
-                }, 4000);
+    segmentIndex = 5;
+
+}
+
+else if (rewardType === "bonus_spins") {
+
+    if (rewardQuantity === 1) {
+
+        segmentIndex = 6;
+
+    } else if (rewardQuantity === 3) {
+
+        segmentIndex = 7;
+
+    }
+
+}
+
+
+// =====================================================
+// VALIDAR SECTOR
+// =====================================================
+
+if (segmentIndex === -1) {
+
+console.error(
+    "Premio o sector no reconocido:",
+    data
+);
+
+try {
+
+    await refreshWheelUserState();
+
+} catch (syncError) {
+
+    console.error(
+        "Error actualizando datos de la ruleta:",
+        syncError
+    );
+
+}
+
+    alert(
+        "El premio fue procesado, pero no se pudo identificar su sector visual."
+    );
+
+    isSpinning = false;
+
+    btnSpin.disabled = false;
+
+    return;
+}
+
+
+// =====================================================
+// ANIMACIÓN DE LOS 8 SECTORES
+// =====================================================
+
+const degreesPerSegment = 45;
+
+const targetAngle =
+    360 -
+    (segmentIndex * degreesPerSegment) -
+    22.5;
+
+const totalTurns = 5;
+
+const finalRotation =
+    (totalTurns * 360) + targetAngle;
+
+
+AudioManager.play("sound-wheel-spin");
+
+wheel.style.transform =
+    `rotate(${finalRotation}deg)`;
+
+
+setTimeout(async () => {
+
+    AudioManager.stop("sound-wheel-spin");
+
+    AudioManager.play("sound-win");
+
+
+    // =================================================
+    // PREPARAR MENSAJE DEL PREMIO
+    // =================================================
+
+    let rewardMessage = "";
+
+    if (rewardType === "trx") {
+
+        rewardMessage =
+            `🎯 ¡Felicidades! Ganaste ${rewardAmount.toFixed(8)} TRX directos.`;
+
+    }
+
+    else if (rewardType === "miner_energy") {
+
+        rewardMessage =
+            `⚡ ¡Felicidades! Ganaste ${rewardQuantity} MINER ENERGY.`;
+
+    }
+
+    else if (rewardType === "bonus_spins") {
+
+        rewardMessage =
+            `🎁 ¡Felicidades! Ganaste ${rewardQuantity} ${
+                rewardQuantity === 1
+                    ? "giro adicional"
+                    : "giros adicionales"
+            }.`;
+
+    }
+
+
+    // =================================================
+    // SINCRONIZAR DATOS DEL USUARIO
+    // =================================================
+
+    try {
+
+await refreshWheelUserState();
+
+} catch (syncError) {
+
+console.error(
+    "Error sincronizando premios de ruleta:",
+    syncError
+);
+
+}
+
+
+    // =================================================
+    // BONUS DEL PROGRAMA DE FIDELIDAD
+    // =================================================
+
+    if (bonusReward > 0) {
+
+        rewardMessage +=
+            `\n\n🎉 ${bonusMessage}` +
+            `\n🎁 Bono Fidelidad: ${bonusReward.toFixed(8)} TRX`;
+
+    }
+
+
+    // =================================================
+    // FINALIZAR ANIMACIÓN
+    // =================================================
+
+    alert(rewardMessage);
+
+    wheel.style.transform =
+        `rotate(${targetAngle}deg)`;
+
+    isSpinning = false;
+
+    updateWheelTimer();
+
+}, 4000);
 
             } catch(err) {
                 isSpinning = false;

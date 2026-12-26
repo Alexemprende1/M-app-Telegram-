@@ -10165,151 +10165,224 @@ if (boosterCounter) {
            
         function updateWheelTimer() {
 
-    const timerEl =
-        document.getElementById("wheel-timer");
+const timerEl =
+    document.getElementById("wheel-timer");
 
-    const spinButton =
-        document.getElementById("btn-spin");
+const spinButton =
+    document.getElementById("btn-spin");
 
-    if (!timerEl) return;
+if (!timerEl) return;
 
-    const bonusSpins =
-        Number(AppState.user?.bonus_spins || 0);
+const bonusSpins =
+    Number(AppState.user?.bonus_spins || 0);
 
-    const hasBonusSpin =
-        bonusSpins > 0;
+const hasBonusSpin =
+    bonusSpins > 0;
 
-    const lastSpinAt =
-        AppState.user?.last_spin_at;
+const lastSpinAt =
+    AppState.user?.last_spin_at;
 
 
-    // ==================================================
-    // 1. SI TIENE GIROS BONUS, PUEDE GIRAR SIN ESPERAR
-    // ==================================================
+// ==================================================
+// 1. SI TIENE GIROS BONUS, PUEDE GIRAR SIN ESPERAR
+// ==================================================
 
-    if (!lastSpinAt) {
+if (!lastSpinAt) {
 
-        timerEl.innerText = "✅ Disponible";
+    timerEl.innerText = "✅ Disponible";
 
-        if (spinButton) {
-            spinButton.disabled = false;
-            spinButton.innerText = hasBonusSpin
-                ? "🎁 GIRAR CON BONUS"
-                : "GIRAR POR 1 ANUNCIO";
-        }
-
-        return;
+    if (spinButton) {
+        spinButton.disabled = false;
+        spinButton.innerText = hasBonusSpin
+            ? "🎁 GIRAR CON BONUS"
+            : "GIRAR POR 1 ANUNCIO";
     }
 
+    return;
+}
 
-    // ==================================================
-    // 2. CALCULAR TIEMPO RESTANTE
-    // ==================================================
 
-    const lastSpin =
-        new Date(lastSpinAt).getTime();
+// ==================================================
+// 2. CALCULAR TIEMPO RESTANTE
+// ==================================================
 
-    if (!Number.isFinite(lastSpin)) {
+const lastSpin =
+    new Date(lastSpinAt).getTime();
 
-        console.error(
-            "Fecha del último giro inválida:",
-            lastSpinAt
-        );
+if (!Number.isFinite(lastSpin)) {
 
-        if (spinButton) {
-            spinButton.disabled = !hasBonusSpin;
-        }
+    console.error(
+        "Fecha del último giro inválida:",
+        lastSpinAt
+    );
 
-        return;
+    if (spinButton) {
+        spinButton.disabled = !hasBonusSpin;
     }
 
-    const nextSpin =
-        lastSpin + (60 * 60 * 1000);
+    return;
+}
 
-    const remaining =
-        nextSpin - Date.now();
+const nextSpin =
+    lastSpin + (60 * 60 * 1000);
 
-
-    // ==================================================
-    // 3. TIEMPO FINALIZADO
-    // ==================================================
-
-    if (remaining <= 0) {
-
-        timerEl.innerText = "✅ Disponible";
-
-        if (spinButton) {
-
-            spinButton.disabled = false;
-
-            spinButton.innerText = hasBonusSpin
-                ? "🎁 GIRAR CON BONUS"
-                : "GIRAR POR 1 ANUNCIO";
-
-        }
-
-        return;
-    }
+const remaining =
+    nextSpin - Date.now();
 
 
-    // ==================================================
-    // 4. MOSTRAR CRONÓMETRO
-    // ==================================================
+// ==================================================
+// 3. TIEMPO FINALIZADO
+// ==================================================
 
-    const hours =
-        Math.floor(remaining / 3600000);
+if (remaining <= 0) {
 
-    const minutes =
-        Math.floor(
-            (remaining % 3600000) / 60000
-        );
-
-    const seconds =
-        Math.floor(
-            (remaining % 60000) / 1000
-        );
-
-    timerEl.innerText =
-        `⏳ ${hours.toString().padStart(2, "0")}:` +
-        `${minutes.toString().padStart(2, "0")}:` +
-        `${seconds.toString().padStart(2, "0")}`;
-
-
-    // ==================================================
-    // 5. CONTROLAR BOTÓN SEGÚN EL TIPO DE GIRO
-    // ==================================================
+    timerEl.innerText = "✅ Disponible";
 
     if (spinButton) {
 
-        if (hasBonusSpin) {
+        spinButton.disabled = false;
 
-            // Los giros bonus no necesitan esperar 60 minutos.
-
-            spinButton.disabled = false;
-
-            spinButton.innerText =
-                "🎁 GIRAR CON BONUS";
-
-        } else {
-
-            // Sin giros bonus, debe esperar hasta que
-            // termine el cronómetro.
-
-            spinButton.disabled = true;
-
-            spinButton.innerText =
-                "GIRAR POR 1 ANUNCIO";
-
-        }
+        spinButton.innerText = hasBonusSpin
+            ? "🎁 GIRAR CON BONUS"
+            : "GIRAR POR 1 ANUNCIO";
 
     }
 
-    updateBatteryDisplay();
-            updateAdsProgress();
-            updateTicketDisplay();
-            updateDailyChestTimer();
-        }
+    return;
+}
 
+
+// ==================================================
+// 4. MOSTRAR CRONÓMETRO
+// ==================================================
+
+const hours =
+    Math.floor(remaining / 3600000);
+
+const minutes =
+    Math.floor(
+        (remaining % 3600000) / 60000
+    );
+
+const seconds =
+    Math.floor(
+        (remaining % 60000) / 1000
+    );
+
+timerEl.innerText =
+    `⏳ ${hours.toString().padStart(2, "0")}:` +
+    `${minutes.toString().padStart(2, "0")}:` +
+    `${seconds.toString().padStart(2, "0")}`;
+
+
+// ==================================================
+// 5. CONTROLAR BOTÓN SEGÚN EL TIPO DE GIRO
+// ==================================================
+
+if (spinButton) {
+
+    if (hasBonusSpin) {
+
+        // Los giros bonus no necesitan esperar 60 minutos.
+
+        spinButton.disabled = false;
+
+        spinButton.innerText =
+            "🎁 GIRAR CON BONUS";
+
+    } else {
+
+        // Sin giros bonus, debe esperar hasta que
+        // termine el cronómetro.
+
+        spinButton.disabled = true;
+
+        spinButton.innerText =
+            "GIRAR POR 1 ANUNCIO";
+
+    }
+
+}
+
+}
+
+function updateDailyChestTimer() {
+
+const status =
+    document.getElementById("daily-chest-status");
+
+const timer =
+    document.getElementById("daily-chest-timer");
+
+const button =
+    document.getElementById("btn-daily-chest");
+
+if (
+    !AppState.user?.last_daily_chest_at
+) {
+
+    status.innerText = "🟢 Disponible";
+    timer.innerText = "Disponible";
+    button.disabled = false;
+button.innerText = "📦 Abrir Cofre";
+
+    return;
+
+}
+
+const last =
+    new Date(
+        AppState.user.last_daily_chest_at
+    ).getTime();
+
+const next =
+    last + (24 * 60 * 60 * 1000);
+
+const remaining =
+    next - Date.now();
+
+if (remaining <= 0) {
+
+    status.innerText = "🟢 Disponible";
+    timer.innerText = "Disponible";
+    button.disabled = false;
+
+    return;
+
+}
+
+const hours =
+    Math.floor(remaining / 3600000);
+
+const minutes =
+    Math.floor(
+        (remaining % 3600000) / 60000
+    );
+
+const seconds =
+    Math.floor(
+        (remaining % 60000) / 1000
+    );
+
+    status.innerText = "🔴 En espera";
+
+timer.innerText =
+    `${hours.toString().padStart(2,'0')}:` +
+    `${minutes.toString().padStart(2,'0')}:` +
+    `${seconds.toString().padStart(2,'0')}`;
+
+button.disabled = true;
+
+document
+.querySelector(".daily-chest-card")
+?.classList.remove("available");
+
+button.innerText =
+    `⏳ ${hours.toString().padStart(2,'0')}:` +
+    `${minutes.toString().padStart(2,'0')}:` +
+    `${seconds.toString().padStart(2,'0')}`;
+
+}
 
 async function updateWithdrawTimer() {
 

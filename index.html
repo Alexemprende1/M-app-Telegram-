@@ -11108,58 +11108,142 @@ tasksMainNavButton.addEventListener(
 
 setTasksSubtab("tasks-view");
 
-        
 async function loadWheelHistory() {
+
 const container =
-document.getElementById("wheel-history");
+    document.getElementById("wheel-history");
 
 if (!container || !AppState.user) return;
 
-const { data, error } =
-await supabaseClient.rpc(
-    "get_wheel_history",
+const response = await fetch(
+    `${SUPABASE_URL}/functions/v1/user-actions`,
     {
-        p_telegram_id:
-            AppState.user.telegram_id
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization":
+                `Bearer ${SUPABASE_ANON_KEY}`
+        },
+
+        body: JSON.stringify({
+            initData: getTelegramInitData(),
+
+            action: "get_wheel_history",
+
+            params: {}
+        })
     }
 );
 
-if (error) {
+let data;
 
-    console.error(error);
+try {
+    data = await response.json();
+} catch (error) {
+    console.error(
+        "Error leyendo historial de ruleta:",
+        error
+    );
 
     container.innerHTML =
-    t("wallet.historyError");
+        t("wallet.historyError");
 
     return;
 }
 
-if (!data || data.length === 0) {
+if (!response.ok || !Array.isArray(data)) {
+
+    console.error(
+        "Error get_wheel_history:",
+        data
+    );
 
     container.innerHTML =
-    t("wallet.historyEmpty");
+        t("wallet.historyError");
 
     return;
 }
+
+if (data.length === 0) {
+
+    container.innerHTML =
+        t("wallet.historyEmpty");
+
+    return;
+}
+
+const isEnglish =
+    currentLanguage === "en";
 
 container.innerHTML =
-data.map(item => `
+    data.map(item => {
 
-<div class="card">
+        const rewardType =
+            item.reward_type || "trx";
 
-🎯 Premio:
-<b>${item.reward} TRX</b>
+        const quantity =
+            Number(item.reward_quantity || 0);
 
-<br>
+        let rewardLabel;
 
-📅 Fecha:
-${new Date(
-item.created_at
-).toLocaleString("es-ES")}
+        if (rewardType === "miner_energy") {
 
-</div>
+            rewardLabel =
+                `${quantity} ${
+                    isEnglish
+                        ? "MINER ENERGY"
+                        : "ENERGÍA DE MINERO"
+                }`;
 
-`).join("");
+        } else if (rewardType === "bonus_spins") {
+
+            rewardLabel =
+                `${quantity} ${
+                    isEnglish
+                        ? (quantity === 1
+                            ? "bonus spin"
+                            : "bonus spins")
+                        : (quantity === 1
+                            ? "giro adicional"
+                            : "giros adicionales")
+                }`;
+
+        } else if (rewardType === "trx") {
+
+            rewardLabel =
+                `${item.reward} TRX`;
+
+        } else {
+
+            rewardLabel =
+                isEnglish
+                    ? "Unknown reward"
+                    : "Premio desconocido";
+        }
+
+        return `
+
+            <div class="card">
+
+                🎯 ${isEnglish ? "Prize" : "Premio"}:
+                <b>${rewardLabel}</b>
+
+                <br>
+
+                📅 ${isEnglish ? "Date" : "Fecha"}:
+                ${new Date(
+                    item.created_at
+                ).toLocaleString(
+                    isEnglish ? "en-US" : "es-ES"
+                )}
+
+            </div>
+
+        `;
+
+    }).join("");
 
 }
 async function loadWithdrawHistory() {

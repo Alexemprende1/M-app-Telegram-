@@ -8456,6 +8456,11 @@ return;
 }
             // Ejecutar flujo de carga del usuario corregido
             await syncUserSession();
+
+            // Cargar historial después de autenticar y sincronizar al usuario
+if (AppState.user?.telegram_id) {
+    await loadWithdrawHistory();
+}
         });
 
         // BATTERY RECHARGE SYSTEM
@@ -14814,7 +14819,6 @@ newForm.reset();
 
 await refreshProfileData();
 
-await loadWithdrawHistory();
 } catch (err) {
 
 console.error(

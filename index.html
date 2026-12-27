@@ -6983,12 +6983,47 @@ alert(
     data.message
 );
 
-// Si se reclamó la recompensa
 if (rpcName === "claim_premium_mining") {
 
 AudioManager.play("sound-win");
 
-await syncUserSession();
+const newBalance =
+    Number(data.new_balance);
+
+const newTotalMined =
+    Number(data.total_mined);
+
+if (
+    AppState.user &&
+    Number.isFinite(newBalance) &&
+    Number.isFinite(newTotalMined)
+) {
+
+    AppState.user.balance_trx =
+        newBalance;
+
+    AppState.user.total_mined =
+        newTotalMined;
+
+    console.log(
+        "✅ Power Mining actualizado localmente:",
+        {
+            balance_trx: newBalance,
+            total_mined: newTotalMined,
+            reward: data.reward
+        }
+    );
+
+} else {
+
+    console.error(
+        "No se recibieron los valores esperados de Power Mining:",
+        data
+    );
+
+}
+
+await loadPowerMiningStatus();
 
 } else {
 
@@ -12703,11 +12738,63 @@ alert(errorMessage);
 
         task.completed = true;
 
-        renderSocialTasks();
+renderSocialTasks();
 
-        await syncUserSession();
+// ==========================================
+// ACTUALIZAR SALDO LOCALMENTE
+// Sin ejecutar syncUserSession()
+// ==========================================
+
+const claimedReward = Number(data.reward);
+
+if (
+    AppState.user &&
+    Number.isFinite(claimedReward) &&
+    claimedReward > 0
+) {
+
+    const currentBalance =
+        Number(AppState.user.balance_trx ?? 0);
+
+    if (Number.isFinite(currentBalance)) {
+
+        AppState.user.balance_trx =
+            Number(
+                (currentBalance + claimedReward).toFixed(8)
+            );
 
         refreshProfileData();
+
+        console.log(
+            "✅ Tarea social actualizada localmente:",
+            {
+                task_id: id,
+                reward: claimedReward,
+                balance_trx: AppState.user.balance_trx
+            }
+        );
+
+    } else {
+
+        console.error(
+            "Saldo local inválido después de reclamar la tarea:",
+            currentBalance
+        );
+
+    }
+
+} else {
+
+    console.error(
+        "No se pudo actualizar el saldo local de la tarea:",
+        {
+            task_id: id,
+            reward: data.reward,
+            userAvailable: !!AppState.user
+        }
+    );
+
+}
 
     } catch (e) {
 
@@ -12994,9 +13081,119 @@ btnDailyChest?.addEventListener(
             // 9. ACTUALIZAR DATOS DEL USUARIO
             // =================================================
 
-            await syncUserSession();
+            if (AppState.user) {
 
-            refreshProfileData();
+const rewardType = chestData.reward_type;
+const rewardAmount = Number(chestData.amount ?? 0);
+
+switch (rewardType) {
+
+    case "trx":
+    case "jackpot": {
+
+        if (
+            Number.isFinite(rewardAmount) &&
+            rewardAmount > 0
+        ) {
+            AppState.user.balance_trx =
+                Number(
+                    (
+                        Number(AppState.user.balance_trx || 0) +
+                        rewardAmount
+                    ).toFixed(8)
+                );
+        }
+
+        break;
+    }
+
+    case "ticket":
+
+        AppState.user.bonus_tickets =
+            Math.trunc(
+                Number(AppState.user.bonus_tickets || 0) + 1
+            );
+
+        break;
+
+    case "battery":
+
+        AppState.user.batteries =
+            Math.min(
+                Number(AppState.user.batteries || 0) + 1,
+                6
+            );
+
+        break;
+
+    case "miner_energy":
+
+        AppState.user.miner_energy =
+            Math.min(
+                Number(AppState.user.miner_energy || 0) + 1,
+                10
+            );
+
+        break;
+
+    case "spin":
+
+        AppState.user.bonus_spins =
+            Math.trunc(
+                Number(AppState.user.bonus_spins || 0) + 1
+            );
+
+        break;
+
+    case "full_energy":
+
+        AppState.user.batteries = 6;
+
+        break;
+
+    default:
+
+        console.error(
+            "Tipo de recompensa del cofre desconocido:",
+            chestData
+        );
+
+        break;
+}
+
+AppState.user.last_daily_chest_at =
+    new Date().toISOString();
+
+refreshProfileData();
+
+if (rewardType === "spin") {
+    updateWheelTimer();
+}
+
+const powerEnergy =
+    document.getElementById("power-energy");
+
+if (powerEnergy) {
+    powerEnergy.textContent =
+        `${AppState.user.miner_energy} / 10`;
+}
+
+console.log(
+    "✅ Cofre diario actualizado localmente:",
+    {
+        reward_type: rewardType,
+        amount: rewardAmount,
+        user: AppState.user
+    }
+);
+
+} else {
+
+console.error(
+    "No se pudo actualizar el estado local del cofre: usuario no disponible."
+);
+
+}
 
 
            // =================================================

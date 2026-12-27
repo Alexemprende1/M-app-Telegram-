@@ -6606,48 +6606,45 @@ powerCard.style.display =
 
 }
 
-async function loadPowerMiningStatus(){
+async function loadPowerMiningStatus() {
+    if (!AppState.user?.telegram_id) return;
 
-if(!AppState.user?.telegram_id)
-    return;
     try {
-    const { data, error } = await supabaseClient.functions.invoke("user-actions", {
-        body: {
-            initData: telegramInitData,
-            action: "get_premium_mining_status",
-            params: {}
+        const { data, error } = await supabaseClient.functions.invoke("user-actions", {
+            body: {
+                initData: getTelegramInitData(),
+                action: "get_premium_mining_status",
+                params: {}
+            }
+        });
+
+        if (error) {
+            console.error("Power Mining:", error);
+            return;
         }
-    });
 
-    if (error) {
-        console.error("Power Mining:", error);
-        return;
-    }
+        const payload = data?.data && typeof data.data === "object" ? data.data : data;
 
-    const payload = data?.data && typeof data.data === "object" ? data.data : data;
-
-    if (!payload?.success) {
-        console.warn("Power Mining sin éxito:", payload);
-        return;
-    }
-
-    // Sincronizar energía en el estado del usuario
-    if (
-        AppState.user &&
-        payload.miner_energy !== undefined &&
-        payload.miner_energy !== null
-    ) {
-        const energy = Number(payload.miner_energy);
-        if (Number.isFinite(energy)) {
-            AppState.user.miner_energy = energy;
+        if (!payload?.success) {
+            console.warn("Power Mining sin éxito:", payload);
+            return;
         }
+
+        if (
+            AppState.user &&
+            payload.miner_energy !== undefined &&
+            payload.miner_energy !== null
+        ) {
+            const energy = Number(payload.miner_energy);
+            if (Number.isFinite(energy)) {
+                AppState.user.miner_energy = energy;
+            }
+        }
+
+        updatePowerMiningUI(payload);
+    } catch (err) {
+        console.error("Power Mining:", err);
     }
-
-    updatePowerMiningUI(payload);
-} catch (err) {
-    console.error("Power Mining:", err);
-}
-
 }
 
 // =====================================================================

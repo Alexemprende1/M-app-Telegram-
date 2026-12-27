@@ -6555,65 +6555,40 @@ return currentInitData;
         };
 
         async function loadFeatureFlags() {
+    if (!AppState.user?.telegram_id) return;
 
-if (!AppState.user?.telegram_id)
-    return;
+    try {
+        const { data, error } = await supabaseClient.functions.invoke("user-actions", {
+            body: {
+                initData: getTelegramInitData(),
+                action: "get_feature_flags",
+                params: {}
+            }
+        });
 
-try {
-
-    const {
-        data,
-        error
-    } = await supabaseClient.rpc(
-        "get_feature_flags",
-        {
-            p_telegram_id:
-                AppState.user.telegram_id
+        if (error) {
+            console.error("Error cargando Feature Flags:", error);
+            return;
         }
-    );
 
-    if (error) {
+        const payload = data?.data && typeof data.data === "object" ? data.data : data;
 
-        console.error(
-            "Error cargando Feature Flags:",
-            error
-        );
+        if (!payload?.success) {
+            console.warn(payload?.message || "Feature Flags no disponibles.");
+            return;
+        }
 
-        return;
+        AppState.features = {
+            ...AppState.features,
+            ...payload
+        };
 
+        applyFeatureFlags();
+
+        console.log("Feature Flags:", AppState.features);
+    } catch (err) {
+        console.error("Error inesperado:", err);
     }
-
-    if (!data?.success) {
-
-        console.warn(
-            data?.message ||
-            "Feature Flags no disponibles."
-        );
-
-        return;
-
-    }
-
-AppState.features = {
-    ...data,
-};
-
-applyFeatureFlags();
-
-console.log(
-    "Feature Flags:",
-    AppState.features
-);
-
-} catch (err) {
-
-    console.error(
-        "Error inesperado:",
-        err
-    );
-
-}
-
 }
 
 function applyFeatureFlags(){

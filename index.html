@@ -12567,8 +12567,26 @@ setTimeout(async () => {
             );
 
             data = responseData;
-            error = invokeError;
+error = invokeError;
 
+// Leer el mensaje real enviado por la Edge Function
+if (
+    invokeError?.context &&
+    typeof invokeError.context.json === "function"
+) {
+    try {
+        const errorPayload = await invokeError.context.json();
+
+        data = errorPayload?.data ?? errorPayload;
+        error = null;
+
+    } catch (readError) {
+        console.warn(
+            "No se pudo leer el detalle del error:",
+            readError
+        );
+    }
+}
         } else {
 
             // ==========================================
@@ -12616,11 +12634,14 @@ error = result?.error ??
                 error || data
             );
 
-            alert(
-                data?.message ||
-                error?.message ||
-                "No fue posible completar la tarea."
-            );
+            const errorMessage =
+    data?.message ||
+    (typeof data?.error === "string" ? data.error : null) ||
+    data?.error?.message ||
+    error?.message ||
+    "No fue posible completar la tarea. Inténtalo nuevamente.";
+
+alert(errorMessage);
 
             btn.innerText = "Verificar";
             btn.disabled = false;
@@ -15401,6 +15422,7 @@ try {
 }
 
 }
+
 async function claimCoupon(couponCode) {
 
 return withActionLock(
@@ -15462,8 +15484,130 @@ if (couponInput) {
     couponInput.value = "";
 }
 
-await syncUserSession();
+/* =====================================================
+   ACTUALIZACIÓN PARCIAL DE RECOMPENSAS DEL CUPÓN
+   Sin ejecutar syncUserSession()
+   ===================================================== */
+
+   if (AppState.user) {
+
+const couponRewards = data.rewards || {};
+
+// Conversión y validación de cantidades
+const getCurrentValue = (value) => {
+    const number = Number(value ?? 0);
+
+    return Number.isFinite(number)
+        ? number
+        : 0;
+};
+
+const getRewardValue = (value) => {
+    const number = Number(value ?? 0);
+
+    return Number.isFinite(number) && number > 0
+        ? number
+        : 0;
+};
+
+const addCouponReward = (
+    current,
+    reward,
+    integer = false
+) => {
+
+    const total =
+        getCurrentValue(current) +
+        getRewardValue(reward);
+
+    return integer
+        ? Math.trunc(total)
+        : total;
+};
+
+// 1. Actualizar saldo TRX
+AppState.user.balance_trx =
+    addCouponReward(
+        AppState.user.balance_trx,
+        couponRewards.trx
+    );
+
+// 2. Actualizar baterías
+AppState.user.batteries =
+    addCouponReward(
+        AppState.user.batteries,
+        couponRewards.batteries,
+        true
+    );
+
+// 3. Actualizar tickets
+AppState.user.bonus_tickets =
+    addCouponReward(
+        AppState.user.bonus_tickets,
+        couponRewards.tickets,
+        true
+    );
+
+// 4. Actualizar giros bonus
+AppState.user.bonus_spins =
+    addCouponReward(
+        AppState.user.bonus_spins,
+        couponRewards.bonus_spins,
+        true
+    );
+
+// 5. Actualizar Booster x2
+AppState.user.mining_booster_x2 =
+    addCouponReward(
+        AppState.user.mining_booster_x2,
+        couponRewards.booster_x2,
+        true
+    );
+
+// 6. Actualizar energía minera
+AppState.user.miner_energy =
+    addCouponReward(
+        AppState.user.miner_energy,
+        couponRewards.miner_energy,
+        true
+    );
+
+// Actualizar perfil, saldo, baterías y tickets
 refreshProfileData();
+
+// Actualizar disponibilidad de la ruleta
+updateWheelTimer();
+
+// Actualizar energía visible de Power Mining
+const powerEnergy =
+    document.getElementById("power-energy");
+
+if (powerEnergy) {
+
+    powerEnergy.textContent =
+        `${AppState.user.miner_energy} / 10`;
+
+}
+
+console.log(
+    "✅ Recompensas del cupón aplicadas al estado local:",
+    {
+        balance_trx: AppState.user.balance_trx,
+        batteries: AppState.user.batteries,
+        bonus_tickets: AppState.user.bonus_tickets,
+        bonus_spins: AppState.user.bonus_spins,
+        mining_booster_x2: AppState.user.mining_booster_x2,
+        miner_energy: AppState.user.miner_energy
+    }
+);
+
+} else {
+
+console.warn(
+    "El cupón fue acreditado, pero AppState.user no está disponible para actualizar la interfaz."
+);
+
+}
 
 /* =====================================================
    MOSTRAR RECOMPENSA DEL CUPÓN

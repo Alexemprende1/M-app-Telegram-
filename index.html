@@ -7355,53 +7355,50 @@ parseInt(
 
     last_spin_at: rawRecord.last_spin_at || null
 };
-const {
-    data: referralCount,
-    error: referralError
-} = await supabaseClient.rpc(
-    "get_referral_count",
-    {
-        p_telegram_id: AppState.user.telegram_id
+AppState.user.referral_count = 0;
+
+try {
+    const [countRes, statsRes] = await Promise.all([
+        supabaseClient.functions.invoke("user-actions", {
+            body: {
+                initData: telegramInitData,
+                action: "get_referral_count",
+                params: {}
+            }
+        }),
+        supabaseClient.functions.invoke("user-actions", {
+            body: {
+                initData: telegramInitData,
+                action: "get_referral_stats",
+                params: {}
+            }
+        })
+    ]);
+
+    if (countRes.error) {
+        console.error("Error obteniendo referral_count:", countRes.error);
+    } else {
+        const countPayload = countRes.data;
+        const parsedCount =
+            typeof countPayload === "number"
+                ? countPayload
+                : (countPayload?.count ?? countPayload?.referral_count ?? countPayload?.data ?? 0);
+        AppState.user.referral_count = Number(parsedCount) || 0;
     }
-);
 
-if (referralError) {
-
-    console.error(
-        "Error obteniendo referral_count:",
-        referralError
-    );
-
-    AppState.user.referral_count = 0;
-
-} else {
-
-    AppState.user.referral_count =
-        referralCount ?? 0;
-
-        const {
-    data: referralStats,
-    error: referralStatsError
-} = await supabaseClient.rpc(
-    "get_referral_stats",
-    {
-        p_telegram_id: AppState.user.telegram_id
+    if (statsRes.error) {
+        console.error("Error obteniendo referral_stats:", statsRes.error);
+    } else {
+        const statsPayload = statsRes.data;
+        const statsObj = statsPayload?.data ?? statsPayload;
+        if (statsPayload?.success !== false && statsObj && typeof statsObj === "object") {
+            AppState.user.referral_stats = statsObj;
+        } else {
+            console.error("Error obteniendo referral_stats:", statsPayload);
+        }
     }
-);
-
-if (!referralStatsError && referralStats?.success) {
-
-    AppState.user.referral_stats = referralStats;
-
-} else {
-
-    console.error(
-        "Error obteniendo referral_stats:",
-        referralStatsError
-    );
-
-}
-
+} catch (refErr) {
+    console.error("Excepción cargando referidos:", refErr);
 }
                     }
                 }

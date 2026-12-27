@@ -6635,55 +6635,42 @@ async function loadPowerMiningStatus(){
 
 if(!AppState.user?.telegram_id)
     return;
+    try {
+    const { data, error } = await supabaseClient.functions.invoke("user-actions", {
+        body: {
+            initData: telegramInitData,
+            action: "get_premium_mining_status",
+            params: {}
+        }
+    });
 
-try{
-
-    const { data, error } =
-        await supabaseClient.rpc(
-            "get_premium_mining_status",
-            {
-                p_telegram_id:
-                    AppState.user.telegram_id
-            }
-        );
-
-    if(error){
-
-        console.error(
-            "Power Mining:",
-            error
-        );
-
+    if (error) {
+        console.error("Power Mining:", error);
         return;
-
     }
 
-    if (!data?.success)
-    return;
+    const payload = data?.data && typeof data.data === "object" ? data.data : data;
 
-// Sincronizar energía en el estado del usuario
-if (
-    AppState.user &&
-    data.miner_energy !== undefined &&
-    data.miner_energy !== null
-) {
+    if (!payload?.success) {
+        console.warn("Power Mining sin éxito:", payload);
+        return;
+    }
 
-    AppState.user.miner_energy =
-        Number(data.miner_energy);
+    // Sincronizar energía en el estado del usuario
+    if (
+        AppState.user &&
+        payload.miner_energy !== undefined &&
+        payload.miner_energy !== null
+    ) {
+        const energy = Number(payload.miner_energy);
+        if (Number.isFinite(energy)) {
+            AppState.user.miner_energy = energy;
+        }
+    }
 
-}
-
-updatePowerMiningUI(data);
-
-}
-
-catch(err){
-
-    console.error(
-        "Power Mining:",
-        err
-    );
-
+    updatePowerMiningUI(payload);
+} catch (err) {
+    console.error("Power Mining:", err);
 }
 
 }
@@ -7379,22 +7366,41 @@ try {
         console.error("Error obteniendo referral_count:", countRes.error);
     } else {
         const countPayload = countRes.data;
-        const parsedCount =
-            typeof countPayload === "number"
+        const rawCount =
+            typeof countPayload === "number" || typeof countPayload === "string"
                 ? countPayload
-                : (countPayload?.count ?? countPayload?.referral_count ?? countPayload?.data ?? 0);
-        AppState.user.referral_count = Number(parsedCount) || 0;
+                : (countPayload?.count ?? countPayload?.referral_count ?? countPayload?.data);
+
+        const parsedCount = Number(rawCount);
+        AppState.user.referral_count = Number.isFinite(parsedCount) && parsedCount >= 0
+            ? Math.trunc(parsedCount)
+            : 0;
     }
 
     if (statsRes.error) {
         console.error("Error obteniendo referral_stats:", statsRes.error);
     } else {
         const statsPayload = statsRes.data;
-        const statsObj = statsPayload?.data ?? statsPayload;
-        if (statsPayload?.success !== false && statsObj && typeof statsObj === "object") {
-            AppState.user.referral_stats = statsObj;
+        const statsObj =
+            statsPayload?.data && typeof statsPayload.data === "object"
+                ? statsPayload.data
+                : statsPayload;
+
+        const isExplicitFail =
+            statsPayload?.success === false || statsObj?.success === false;
+
+        const hasStatsShape =
+            statsObj &&
+            typeof statsObj === "object" &&
+            ("level1_count" in statsObj || "total_earnings" in statsObj);
+
+        if (!isExplicitFail && hasStatsShape) {
+            AppState.user.referral_stats = {
+                ...statsObj,
+                success: statsObj.success ?? true
+            };
         } else {
-            console.error("Error obteniendo referral_stats:", statsPayload);
+            console.error("Respuesta inválida en referral_stats:", statsPayload);
         }
     }
 } catch (refErr) {

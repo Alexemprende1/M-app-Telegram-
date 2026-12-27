@@ -6912,7 +6912,14 @@ if(status.includes("Lista para reclamar")){
 
         const ok = await showRewardedAd();
 
-if (!ok) return;
+if (!ok) {
+
+    if (button) {
+        button.disabled = false;
+    }
+
+    return;
+}
 
 }
 
@@ -12507,93 +12514,151 @@ notificationBar.addEventListener(
 
 }
 
-        async function verifyTask(id) {
-            const btn = document.getElementById(`btn-verify-${id}`);
-            btn.innerText = "Verificando...";
-            btn.disabled = true;
+async function verifyTask(id) {
 
-            setTimeout(async () => {
-                try {
-                    const task = AppState.tasks.find(t => t.id === id);
+const btn = document.getElementById(`btn-verify-${id}`);
 
-                    const isTelegramTask =
+if (!btn) {
+    console.error("No se encontró el botón de verificación:", id);
+    return;
+}
 
-    id === "telegram_join" ||
+btn.innerText = "Verificando...";
+btn.disabled = true;
 
-    id === "telegram_join_2026";
-    
-    let data;
-let error;
+setTimeout(async () => {
 
-if (isTelegramTask) {
+    try {
 
-    const result =
-    await supabaseClient.functions.invoke(
-        "verify-social-task",
-        {
-            body: {
-                telegram_id:
-                    AppState.user.telegram_id,
-                task_id: id
-            }
+        const task = AppState.tasks?.find(t => t.id === id);
+
+        if (!task) {
+            throw new Error("No se encontró la tarea solicitada.");
         }
-    );
 
-    data = result;
-error = !response.ok ? result : null;
+        const isTelegramTask =
+            id === "telegram_join" ||
+            id === "telegram_join_2026";
 
-} else {
+        let data = null;
+        let error = null;
 
-    const response = await fetch(
-    `${SUPABASE_URL}/functions/v1/user-actions`,
-    {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
-        },
-        body: JSON.stringify({
-            initData:
-    getTelegramInitData(),
-            action: "claim_social_task",
-            params: {
-                p_task_id: id
-            }
-        })
+        // ==========================================
+        // 1. VERIFICACIÓN DE TAREAS DE TELEGRAM
+        // ==========================================
+
+        if (isTelegramTask) {
+
+            const {
+                data: responseData,
+                error: invokeError
+            } = await supabaseClient.functions.invoke(
+                "verify-social-task",
+                {
+                    body: {
+                        initData: getTelegramInitData(),
+
+                        telegram_id:
+                            AppState.user.telegram_id,
+
+                        task_id: id
+                    }
+                }
+            );
+
+            data = responseData;
+            error = invokeError;
+
+        } else {
+
+            // ==========================================
+            // 2. VERIFICACIÓN DE OTRAS TAREAS
+            // ==========================================
+
+            const response = await fetch(
+                `${SUPABASE_URL}/functions/v1/user-actions`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+                    },
+
+                    body: JSON.stringify({
+                        initData: getTelegramInitData(),
+
+                        action: "claim_social_task",
+
+                        params: {
+                            p_task_id: id
+                        }
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+data = result?.data ?? result;
+
+error = result?.error ??
+    (!response.ok ? result : null);
+        }
+
+        // ==========================================
+        // 3. VALIDAR RESPUESTA
+        // ==========================================
+
+        if (error || !data?.success) {
+
+            console.error(
+                "Error verificando tarea:",
+                error || data
+            );
+
+            alert(
+                data?.message ||
+                error?.message ||
+                "No fue posible completar la tarea."
+            );
+
+            btn.innerText = "Verificar";
+            btn.disabled = false;
+
+            return;
+        }
+
+        // ==========================================
+        // 4. RECOMPENSA EXITOSA
+        // ==========================================
+
+        alert(
+            `¡Enhorabuena! Has obtenido +${task.reward} TRX.`
+        );
+
+        task.completed = true;
+
+        renderSocialTasks();
+
+        await syncUserSession();
+
+        refreshProfileData();
+
+    } catch (e) {
+
+        console.error(
+            "Error en verifyTask:",
+            e
+        );
+
+        btn.innerText = "Verificar";
+        btn.disabled = false;
+
     }
-);
 
-const result = await response.json();
-
-    data = result.data;
-    error = result.error;
+}, 3000);
 
 }
-                    if (error || !data.success) {
-                        alert(
-    data?.message ||
-    "No fue posible completar la tarea."
-);
-                        btn.innerText = "Verificar";
-                        btn.disabled = false;
-                        return;
-                    }
-
-                    alert(`¡Enhorabuena! Has obtenido +${task.reward} TRX.`);
-
-                    task.completed = true;
-
-renderSocialTasks();
-
-await syncUserSession();
-refreshProfileData();
-
-                } catch(e) {
-                    btn.innerText = "Verificar";
-                    btn.disabled = false;
-                }
-            }, 3000);
-        }
 
 const btnDailyChest =
     document.getElementById("btn-daily-chest");
@@ -14184,52 +14249,75 @@ resetMinesGameUI();
 
 });
 
-        async function claimMinesCashout() {
+async function claimMinesCashout() {
 
-            try {
-                const response = await fetch(
-    `${SUPABASE_URL}/functions/v1/user-actions`,
-    {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_ANON_KEY,
-            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
-        },
-        body: JSON.stringify({
-            initData:
-    getTelegramInitData(),
-            action: "cashout_mines"
-        })
+return withActionLock(
+    "mines-cashout",
+    async () => {
+
+        try {
+
+            const response = await fetch(
+                `${SUPABASE_URL}/functions/v1/user-actions`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": SUPABASE_ANON_KEY,
+                        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+                    },
+
+                    body: JSON.stringify({
+                        initData: getTelegramInitData(),
+                        action: "cashout_mines"
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            const error = !response.ok
+                ? data
+                : null;
+
+            if (error || !data?.success) {
+
+                alert(
+                    data?.message ||
+                    "Error procesando cobro."
+                );
+
+                return;
+            }
+
+            document
+                .getElementById("sound-win")
+                ?.play();
+
+            alert(
+                `💰 Retiro exitoso. Has asegurado +${parseFloat(data.prize).toFixed(6)} TRX.`
+            );
+
+            await syncUserSession();
+
+            refreshProfileData();
+
+            resetMinesGameUI();
+
+        } catch (e) {
+
+            console.error(
+                "Error procesando cobro de Mines:",
+                e
+            );
+
+        }
+
     }
 );
 
-const data = await response.json();
-
-const error =
-    !response.ok
-        ? data
-        : null;
-
-                if (error || !data.success) {
-                    alert(data?.message || "Error procesando cobro.");
-                    return;
-                }
-
-                document
-.getElementById("sound-win")
-?.play();
-
-alert(`💰 Retiro exitoso. Has asegurado +${parseFloat(data.prize).toFixed(6)} TRX.`);
-
-await syncUserSession();
-
-refreshProfileData();
-
-resetMinesGameUI();
-                
-            } catch(e) { console.error(e); }
-        }
+}
 
         async function claimMinesCashoutX8() {
 

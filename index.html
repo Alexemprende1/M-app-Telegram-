@@ -14561,11 +14561,56 @@ return withActionLock(
                 `💰 Retiro exitoso. Has asegurado +${parseFloat(data.prize).toFixed(6)} TRX.`
             );
 
-            await syncUserSession();
+            const prize = Number(data.prize);
 
-            refreshProfileData();
+if (
+    AppState.user &&
+    Number.isFinite(prize) &&
+    prize > 0
+) {
 
-            resetMinesGameUI();
+    const currentBalance =
+        Number(AppState.user.balance_trx ?? 0);
+
+    if (Number.isFinite(currentBalance)) {
+
+        AppState.user.balance_trx =
+            Number(
+                (currentBalance + prize).toFixed(8)
+            );
+
+        refreshProfileData();
+
+        console.log(
+            "✅ Mines actualizado localmente:",
+            {
+                prize,
+                balance_trx: AppState.user.balance_trx
+            }
+        );
+
+    } else {
+
+        console.error(
+            "Saldo local inválido después del cobro de Mines:",
+            currentBalance
+        );
+
+    }
+
+} else {
+
+    console.error(
+        "No se pudo actualizar el saldo local de Mines:",
+        {
+            prize,
+            userAvailable: !!AppState.user
+        }
+    );
+
+}
+
+resetMinesGameUI();
 
         } catch (e) {
 
@@ -14751,11 +14796,53 @@ try {
     // 5. ACTUALIZAR ESTADO
     // ==========================================
 
-    await syncUserSession();
+    const prize = Number(data.prize);
 
-    refreshProfileData();
+if (
+    AppState.user &&
+    Number.isFinite(prize) &&
+    prize > 0
+) {
 
-    resetMinesGameUI();
+    const currentBalance =
+        Number(AppState.user.balance_trx ?? 0);
+
+    if (Number.isFinite(currentBalance)) {
+
+        AppState.user.balance_trx =
+            Number(
+                (currentBalance + prize).toFixed(8)
+            );
+
+        refreshProfileData();
+
+        console.log(
+            "✅ Mines x8 actualizado localmente:",
+            {
+                prize,
+                balance_trx: AppState.user.balance_trx
+            }
+        );
+
+    } else {
+
+        console.error(
+            "Saldo local inválido después de Mines x8:",
+            currentBalance
+        );
+
+    }
+
+} else {
+
+    console.error(
+        "No se pudo actualizar el saldo local de Mines x8:",
+        data
+    );
+
+}
+
+resetMinesGameUI();
 
 
 } catch (e) {
@@ -14872,9 +14959,26 @@ miningLiveProfit.innerText =
 
 console.log("RPC START:", data);
 
-await syncUserSession();
+if (useBooster && AppState.user) {
+
+    const currentBoosters =
+        Number(AppState.user.mining_booster_x2 ?? 0);
+
+    if (
+        Number.isFinite(currentBoosters) &&
+        currentBoosters > 0
+    ) {
+
+        AppState.user.mining_booster_x2 =
+            Math.max(0, Math.trunc(currentBoosters) - 1);
+
+    }
+
+}
 
 refreshProfileData();
+
+await restoreMiningSession();
 
 if (useBooster) {
 
@@ -15447,11 +15551,21 @@ if (!adOk) {
     // 5. RECOMPENSA
     // ==========================================
 
-    const reward =
-        parseFloat(
-            data.reward || 0
+    const reward = Number(data.reward);
+
+    if (!Number.isFinite(reward) || reward <= 0) {
+
+        console.error(
+            "Recompensa inválida recibida del servidor:",
+            data
         );
 
+        alert(
+            "El servidor confirmó la reclamación, pero no devolvió un importe válido. Los datos locales no se actualizarán. Se sincronizarán al volver a cargar la sesión."
+        );
+
+        return;
+    }
 
     AudioManager.play(
         "sound-win"
@@ -15468,25 +15582,11 @@ if (!adOk) {
 // 6. ACTUALIZAR USUARIO LOCALMENTE
 // ==========================================
 
-const claimedReward = Number(data.reward);
-
 if (
-    !Number.isFinite(claimedReward) ||
-    claimedReward <= 0
+    AppState.user &&
+    Number.isFinite(reward) &&
+    reward > 0
 ) {
-    console.error(
-        "La recompensa fue confirmada, pero el importe recibido es inválido:",
-        data
-    );
-
-    alert(
-        "La recompensa fue acreditada por el servidor, pero no se pudo actualizar su visualización. Vuelve a abrir la aplicación para sincronizar los datos."
-    );
-
-    return;
-}
-
-if (AppState.user) {
 
     const currentBalance =
         Number(AppState.user.balance_trx ?? 0);
@@ -15494,34 +15594,49 @@ if (AppState.user) {
     const currentTotalMined =
         Number(AppState.user.total_mined ?? 0);
 
-    // Actualizar saldo acreditado
-    AppState.user.balance_trx =
-        Number(
-            (currentBalance + claimedReward).toFixed(8)
+    if (
+        Number.isFinite(currentBalance) &&
+        Number.isFinite(currentTotalMined)
+    ) {
+
+        AppState.user.balance_trx =
+            Number(
+                (currentBalance + reward).toFixed(8)
+            );
+
+        AppState.user.total_mined =
+            Number(
+                (currentTotalMined + reward).toFixed(8)
+            );
+
+        refreshProfileData();
+
+        console.log(
+            "✅ Minería normal actualizada localmente:",
+            {
+                reward,
+                balance_trx: AppState.user.balance_trx,
+                total_mined: AppState.user.total_mined
+            }
         );
 
-    // Actualizar total minado
-    AppState.user.total_mined =
-        Number(
-            (currentTotalMined + claimedReward).toFixed(8)
+    } else {
+
+        console.error(
+            "Los valores locales del usuario no son válidos:",
+            AppState.user
         );
 
-    // Actualizar perfil y saldo visibles
-    refreshProfileData();
-
-    console.log(
-        "✅ Minería normal actualizada localmente:",
-        {
-            reward: claimedReward,
-            balance_trx: AppState.user.balance_trx,
-            total_mined: AppState.user.total_mined
-        }
-    );
+    }
 
 } else {
 
     console.error(
-        "No existe AppState.user para actualizar la recompensa."
+        "No se pudo actualizar la recompensa local de minería:",
+        {
+            reward,
+            userAvailable: !!AppState.user
+        }
     );
 
 }

@@ -11317,13 +11317,57 @@ document
 
 
         // =====================================================
-        // 7. SINCRONIZAR SALDO / SESIÓN
-        // =====================================================
+// 7. ACTUALIZAR SALDO LOCALMENTE
+// Sin ejecutar syncUserSession()
+// =====================================================
 
-        await syncUserSession();
+if (
+    AppState.user &&
+    Number.isFinite(reward) &&
+    reward > 0
+) {
+
+    const currentBalance =
+        Number(AppState.user.balance_trx ?? 0);
+
+    if (Number.isFinite(currentBalance)) {
+
+        AppState.user.balance_trx =
+            Number(
+                (currentBalance + reward).toFixed(8)
+            );
 
         refreshProfileData();
 
+        console.log(
+            "✅ Treasure x5 actualizado localmente:",
+            {
+                reward: reward,
+                balance_trx:
+                    AppState.user.balance_trx
+            }
+        );
+
+    } else {
+
+        console.error(
+            "Saldo local inválido después de Treasure x5:",
+            AppState.user.balance_trx
+        );
+
+    }
+
+} else {
+
+    console.error(
+        "No se pudo aplicar la recompensa local de Treasure x5:",
+        {
+            reward,
+            userAvailable: !!AppState.user
+        }
+    );
+
+}
 
         // =====================================================
         // 8. LIMPIAR PARTIDA
@@ -15224,13 +15268,66 @@ if (!adOk) {
 
 
     // ==========================================
-    // 6. ACTUALIZAR USUARIO
-    // ==========================================
+// 6. ACTUALIZAR USUARIO LOCALMENTE
+// ==========================================
 
-    await syncUserSession();
+const claimedReward = Number(data.reward);
 
+if (
+    !Number.isFinite(claimedReward) ||
+    claimedReward <= 0
+) {
+    console.error(
+        "La recompensa fue confirmada, pero el importe recibido es inválido:",
+        data
+    );
+
+    alert(
+        "La recompensa fue acreditada por el servidor, pero no se pudo actualizar su visualización. Vuelve a abrir la aplicación para sincronizar los datos."
+    );
+
+    return;
+}
+
+if (AppState.user) {
+
+    const currentBalance =
+        Number(AppState.user.balance_trx ?? 0);
+
+    const currentTotalMined =
+        Number(AppState.user.total_mined ?? 0);
+
+    // Actualizar saldo acreditado
+    AppState.user.balance_trx =
+        Number(
+            (currentBalance + claimedReward).toFixed(8)
+        );
+
+    // Actualizar total minado
+    AppState.user.total_mined =
+        Number(
+            (currentTotalMined + claimedReward).toFixed(8)
+        );
+
+    // Actualizar perfil y saldo visibles
     refreshProfileData();
 
+    console.log(
+        "✅ Minería normal actualizada localmente:",
+        {
+            reward: claimedReward,
+            balance_trx: AppState.user.balance_trx,
+            total_mined: AppState.user.total_mined
+        }
+    );
+
+} else {
+
+    console.error(
+        "No existe AppState.user para actualizar la recompensa."
+    );
+
+}
 
 } catch (e) {
 

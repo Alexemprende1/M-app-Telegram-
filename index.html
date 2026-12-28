@@ -4,8 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Crypto TMA Pro - Edición Unificada Segura</title>
-    
-    <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
 
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -7699,27 +7697,16 @@ return;
         // =====================================================
 // 🛠️ ERUDA — SOLO ADMINISTRADOR
 // =====================================================
-
 async function initAdminEruda() {
 
 try {
 
-    let telegramInitData;
-
-try {
-
-    telegramInitData =
+    const telegramInitData =
         getTelegramInitData();
 
-} catch (error) {
-
-    console.warn(
-        "CHECK ADMIN: No existe Telegram Init Data.",
-        error
-    );
-
-    return false;
-}
+    if (!telegramInitData) {
+        return false;
+    }
 
     const response = await fetch(
         `${SUPABASE_URL}/functions/v1/user-actions`,
@@ -7729,60 +7716,79 @@ try {
             headers: {
                 "Content-Type": "application/json",
                 "apikey": SUPABASE_ANON_KEY,
-                "Authorization":
-                    `Bearer ${SUPABASE_ANON_KEY}`
+                "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
             },
 
             body: JSON.stringify({
-
-                initData:
-    telegramInitData,
-
-                action:
-                    "check_admin",
-
+                initData: telegramInitData,
+                action: "check_admin",
                 params: {}
             })
         }
     );
 
-    const data =
-        await response.json();
+    const data = await response.json();
 
     if (
         !response.ok ||
-        !data?.success
+        data?.success !== true ||
+        data?.is_admin !== true
     ) {
 
-        console.warn(
-            "CHECK ADMIN rechazado:",
-            data
+        console.log(
+            "Eruda no autorizada para este usuario."
         );
 
         return false;
     }
 
-    if (data.is_admin === true) {
+    if (!window.eruda) {
 
-        eruda.init();
+        await new Promise((resolve, reject) => {
 
-        console.log(
-            "🛠️ Eruda habilitada para administrador."
-        );
+            const script =
+                document.createElement("script");
 
-        return true;
+            script.src =
+                "https://cdn.jsdelivr.net/npm/eruda";
+
+            script.async = true;
+
+            script.onload = resolve;
+
+            script.onerror = () => {
+                reject(
+                    new Error("No fue posible cargar Eruda.")
+                );
+            };
+
+            document.head.appendChild(script);
+
+        });
+
     }
 
+    if (
+        !window.eruda ||
+        typeof window.eruda.init !== "function"
+    ) {
+        throw new Error(
+            "Eruda no está disponible."
+        );
+    }
+
+    window.eruda.init();
+
     console.log(
-        "ℹ️ Usuario normal: Eruda no habilitada."
+        "Administrador autorizado: Eruda habilitada."
     );
 
-    return false;
+    return true;
 
 } catch (error) {
 
     console.error(
-        "❌ Error comprobando administrador:",
+        "Error comprobando administrador:",
         error
     );
 
@@ -8924,13 +8930,14 @@ console.log(
     auth.user
 );
 
-await initAdminEruda();
-
 }
 
 if (!auth.success) {
   throw new Error("Telegram auth failed");
 }
+
+await initAdminEruda();
+
             } catch (e) {
 
 console.error("Error de autenticación:", e);

@@ -6459,7 +6459,7 @@ class="btn btn-secondary btn-block">
         const SUPABASE_ANON_KEY = "sb_publishable_7K3lK77rwFpunFrW_9TK0Q_Tu-bcgv9";
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        const tg = window.Telegram.WebApp;
+        const tg = window.Telegram?.WebApp || null;
 
         const AppState = {
 
@@ -6483,7 +6483,7 @@ powerMining:{
     finalReward:0
 },
 
-tgInitData: tg.initData || "",
+tgInitData: tg?.initData || "",
 
 activeTab: "tab-profile",
             tasks: [
@@ -7071,21 +7071,20 @@ if(button)
         async function syncUserSession() {
             
             try {
-                let tgUser = tg.initDataUnsafe?.user;
+                const tgUnsafe = tg?.initDataUnsafe || null;
+              let tgUser = tgUnsafe?.user || null;
 
-                // Entorno de contingencia/pruebas fuera de Telegram
-                if (!tgUser) {
+              // Entorno de contingencia/pruebas fuera de Telegram
+              if (!tgUser) {
+                  const err = new Error(
+                      "Esta aplicación solo puede ejecutarse desde Telegram."
+                  );
+                  err.code = "TELEGRAM_SESSION_ERROR";
+                  throw err;
+              }
 
-alert(
-    "Esta aplicación solo puede ejecutarse desde Telegram."
-);
-
-return;
-
-}
-
-const referrerIdStr =
-    tg.initDataUnsafe?.start_param || null;
+              const referrerIdStr =
+                  tgUnsafe?.start_param || null;
 
 let finalReferrerId = null;
 
@@ -8914,8 +8913,8 @@ return userNotificationsSubscriptionQueue;
 }
         // Hook de inicialización unificado
         document.addEventListener("DOMContentLoaded", async () => {
-            if (tg.ready) tg.ready();
-            if (tg.expand) tg.expand();
+            tg?.ready?.();
+          tg?.expand?.();
 
             try {
                 // Validación RPC obligatoria existente
@@ -8937,9 +8936,13 @@ const response = await fetch(
   }
 );
 
+if (!response.ok) {
+    throw new Error(`HTTP ${response.status} en telegram-auth`);
+}
+
 const auth = await response.json();
 
-if (auth.success) {
+if (auth?.success) {
 
 AppState.authUser = auth.user;
 
@@ -9643,78 +9646,78 @@ async function waitForAdVerification() {
 // ==========================================
 // 5. INTENTAR ADSGRAM
 // ==========================================
-
 try {
 
 const adController =
-    AdsControllers[action];
+    AdsControllers?.[action];
 
 if (
     !adController ||
     typeof adController.show !== "function"
 ) {
 
-    console.error(
-        "No existe controlador AdsGram para la acción:",
-        action
+    console.warn(
+        "⚠️ Controlador AdsGram no listo para la acción:",
+        action,
+        "Continuando con Monetag..."
     );
 
-    return false;
-}
+} else {
 
-const result =
-    await adController.show();
-
-console.log(
-    "AdsGram resultado:",
-    result
-);
-
-if (result?.done) {
+    const result =
+        await adController.show();
 
     console.log(
-        "⏳ AdsGram terminó. " +
-        "Esperando verificación del servidor...",
-        {
-            rewardId,
-            action
-        }
+        "AdsGram resultado:",
+        result
     );
 
-    // ==========================================
-    // NO CONFIAR EN done:true
-    // ==========================================
-
-    const verified =
-        await waitForAdVerification();
-
-    if (verified) {
+    if (result?.done) {
 
         console.log(
-            "🛡️ AdsGram autorizado " +
-            "por backend.",
+            "⏳ AdsGram terminó. " +
+            "Esperando verificación del servidor...",
             {
                 rewardId,
                 action
             }
         );
 
-        return true;
+        // ==========================================
+        // NO CONFIAR EN done:true
+        // ==========================================
+
+        const verified =
+            await waitForAdVerification();
+
+        if (verified) {
+
+            console.log(
+                "🛡️ AdsGram autorizado " +
+                "por backend.",
+                {
+                    rewardId,
+                    action
+                }
+            );
+
+            return true;
+        }
+
+        console.warn(
+            "❌ AdsGram no fue verificado " +
+            "por el backend. Continuando con Monetag...",
+            {
+                rewardId,
+                action
+            }
+        );
     }
 
     console.warn(
-    "❌ AdsGram no fue verificado " +
-    "por el backend. Continuando con Monetag...",
-    {
-        rewardId,
-        action
-    }
-);
+        "AdsGram cancelado."
+    );
 }
-
-console.warn(
-    "AdsGram cancelado."
-);
 
 } catch (err) {
 
@@ -9724,7 +9727,6 @@ console.warn(
 );
 
 }
-
 
 // ==========================================
 // 6. MONETAG
@@ -10642,53 +10644,37 @@ if (lastGoal) {
 let treasureFound = 0;
 let treasureReward = 0;
 
+function hasAdsgramSdk() {
+    return Boolean(window.Adsgram && typeof window.Adsgram.init === "function");
+}
+
+function safeAdsgramInit(blockId) {
+    if (!hasAdsgramSdk()) {
+        console.warn("⚠️ AdsGram SDK no disponible para blockId:", blockId);
+        return null;
+    }
+    return window.Adsgram.init({ blockId });
+}
+
 // ======================================================
 // CONTROLADORES ADSGRAM POR ACCIÓN
 // ======================================================
 
 const AdsControllers = {
-
-mining: window.Adsgram.init({
-    blockId: "35750"
-}),
-
-daily_chest: window.Adsgram.init({
-    blockId: "45674"
-}),
-
-treasure_x5: window.Adsgram.init({
-    blockId: "45675"
-}),
-
-ticket_ad: window.Adsgram.init({
-    blockId: "45676"
-}),
-
-mining_booster: window.Adsgram.init({
-    blockId: "45677"
-}),
-
-spin: window.Adsgram.init({
-    blockId: "45679"
-}),
-
-mines_x8: window.Adsgram.init({
-    blockId: "45680"
-}),
-
-mines_rescue: window.Adsgram.init({
-    blockId: "45682"
-}),
-
-mines_detector: window.Adsgram.init({
-    blockId: "46113"
-})
-
+    mining: safeAdsgramInit("35750"),
+    daily_chest: safeAdsgramInit("45674"),
+    treasure_x5: safeAdsgramInit("45675"),
+    ticket_ad: safeAdsgramInit("45676"),
+    mining_booster: safeAdsgramInit("45677"),
+    spin: safeAdsgramInit("45679"),
+    mines_x8: safeAdsgramInit("45680"),
+    mines_rescue: safeAdsgramInit("45682"),
+    mines_detector: safeAdsgramInit("46113")
 };
 
 console.log(
-"AdsGram controladores cargados:",
-AdsControllers
+    "AdsGram controladores cargados:",
+    AdsControllers
 );
 
 // ======================================================
@@ -10696,16 +10682,12 @@ AdsControllers
 // ======================================================
 
 const AdsInterstitialControllers = {
-
-mines: window.Adsgram.init({
-    blockId: "int-46113"
-})
-
+    mines: safeAdsgramInit("int-46113")
 };
 
 console.log(
-"AdsGram Interstitial cargado:",
-AdsInterstitialControllers
+    "AdsGram Interstitial cargado:",
+    AdsInterstitialControllers
 );
 
 function showGame(game) {

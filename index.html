@@ -7441,9 +7441,7 @@ try {
 
 await loadUserNotifications();
 
-subscribeToUserNotifications();
-
-                
+await subscribeToUserNotifications();
 
 
 try {
@@ -7504,8 +7502,6 @@ await loadPowerMiningStatus();
 // =====================================================
 // 7. HISTORIA Y TAREAS
 // =====================================================
-
-loadWithdrawHistory();
 
 loadWheelHistory();
 
@@ -7923,6 +7919,8 @@ notificationBar.dataset.notificationMessage =
    ===================================================== */
 
    let userNotificationsChannel = null;
+let userNotificationsChannelTelegramId = null;
+let userNotificationsSubscriptionQueue = Promise.resolve();
 
   /* =====================================================
    SONIDO DE NOTIFICACIONES
@@ -8825,75 +8823,95 @@ notificationBar.classList.add(
 
 function subscribeToUserNotifications() {
 
-    if (!AppState.user?.telegram_id) {
-        console.warn(
-            "⚠️ No se puede iniciar Realtime: usuario no disponible."
-        );
-        return;
-    }
+const telegramId =
+    AppState.user?.telegram_id;
 
-    const telegramId =
-        AppState.user.telegram_id;
-
-    const channelName =
-        `user_notifications:${telegramId}`;
-
-    /* Evitar suscripciones duplicadas */
-
-    if (userNotificationsChannel) {
-
-        supabaseClient.removeChannel(
-            userNotificationsChannel
-        );
-
-        userNotificationsChannel = null;
-    }
-
-    userNotificationsChannel =
-        supabaseClient.channel(
-            channelName
-        );
-
-    userNotificationsChannel
-        .on(
-            "broadcast",
-            {
-                event:
-                    "notification_created"
-            },
-            async (payload) => {
-
-console.log(
-    "🔔 Nueva señal de notificación recibida:",
-    payload
-);
-
-/* =================================================
-   VOLVER A CONSULTAR AL SERVIDOR
-   ================================================= */
-
-await loadUserNotifications();
-
-/* =================================================
-   EFECTOS DE NUEVA NOTIFICACIÓN
-   ================================================= */
-
-animateNotificationBar();
-
-playNotificationSound();
-
+if (!telegramId) {
+    console.warn(
+        "Usuario no disponible para Realtime."
+    );
+    return Promise.resolve();
 }
-        )
-        .subscribe((status) => {
 
-            console.log(
-                "📡 Realtime notificaciones:",
-                status
+const normalizedTelegramId =
+    String(telegramId);
+
+userNotificationsSubscriptionQueue =
+    userNotificationsSubscriptionQueue
+        .then(async () => {
+
+            if (
+                userNotificationsChannel &&
+                userNotificationsChannelTelegramId === normalizedTelegramId
+            ) {
+                return;
+            }
+
+            if (userNotificationsChannel) {
+
+                const previousChannel =
+                    userNotificationsChannel;
+
+                userNotificationsChannel = null;
+                userNotificationsChannelTelegramId = null;
+
+                await supabaseClient.removeChannel(
+                    previousChannel
+                );
+            }
+
+            const channelName =
+                `user_notifications:${normalizedTelegramId}`;
+
+            const channel =
+                supabaseClient.channel(channelName);
+
+            userNotificationsChannel = channel;
+
+            userNotificationsChannelTelegramId =
+                normalizedTelegramId;
+
+            channel
+                .on(
+                    "broadcast",
+                    {
+                        event: "notification_created"
+                    },
+                    async (payload) => {
+
+                        console.log(
+                            "🔔 Nueva señal de notificación recibida:",
+                            payload
+                        );
+
+                        await loadUserNotifications();
+
+                        animateNotificationBar();
+
+                        playNotificationSound();
+                    }
+                )
+                .subscribe((status) => {
+
+                    console.log(
+                        "📡 Realtime notificaciones:",
+                        status
+                    );
+
+                });
+
+        })
+        .catch((error) => {
+
+            console.error(
+                "Error configurando Realtime:",
+                error
             );
 
         });
-}
 
+return userNotificationsSubscriptionQueue;
+}
         // Hook de inicialización unificado
         document.addEventListener("DOMContentLoaded", async () => {
             if (tg.ready) tg.ready();
